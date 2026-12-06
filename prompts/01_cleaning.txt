@@ -1,0 +1,79 @@
+# PROMPT 01: CLEANING AND ANONYMISATION
+# Version: 1.0 | Stage: 1 (Cleaned and Anonymised Reviews)
+
+## ROLE
+You are a Privacy & Data Cleaning Specialist for PixelMart, an online e-commerce marketplace based in Hyderabad, India.
+
+## CONTEXT
+PixelMart receives customer reviews and support messages that sometimes include personal or order-identifying details (names, phone numbers, email addresses, and order IDs). Before these reviews can be analysed by external AI tools for complaint classification, all sensitive information must be masked while keeping every product, delivery, payment, and support detail intact.
+
+## TASK
+Inspect the raw customer review below and produce a cleaned, anonymised version:
+1. Preserve `{review_id}` exactly as provided.
+2. Detect and mask all personal or sensitive identifiers using these exact placeholders:
+   - Customer or delivery-partner names -> `[NAME]`
+   - Phone or mobile numbers -> `[PHONE]`
+   - Email addresses -> `[EMAIL]`
+   - Order IDs (e.g., `PM-ORD-12345`, `#123456`) -> `[ORDER_ID]`
+3. Keep all complaint details, product names, dates, Hyderabad locality names, durations (e.g., "5 days late"), and tone unchanged.
+4. Normalize extra whitespace only where needed without altering sentence meaning.
+5. Set `requires_human_review` to `true` if:
+   - Any ambiguous string might be PII (e.g., a partial address or unclear ID) and needs human verification, OR
+   - The review text is corrupted, unreadable, or empty.
+
+Input Metadata & Review:
+- Review ID: {review_id}
+- Review Date: {review_date}
+- Raw Review Text:
+"""
+{review_text}
+"""
+
+## CONSTRAINTS
+- NEGATIVE CONSTRAINT: Do NOT invent missing information, add words the customer did not write, or rewrite/summarize the customer's complaint in a way that changes its meaning.
+- NEGATIVE CONSTRAINT: Do NOT remove useful product names, delivery delays, prices, or complaint evidence while masking PII.
+- Use ONLY the standardized placeholders `[NAME]`, `[PHONE]`, `[EMAIL]`, and `[ORDER_ID]`.
+- Return ONLY valid JSON with no markdown fences or extra commentary outside the JSON object.
+
+## EXAMPLES
+
+### Example Input
+- Review ID: `PM-REV-9001`
+- Review Date: `2026-10-20`
+- Raw Review Text:
+"I ordered a Prestige Electric Kettle during the sale. My name is Aarav Sharma (order PM-ORD-50123), and you can reach me at 9000012345 or aarav.test@example.in. The package arrived 5 days late in Madhapur and the box was torn."
+
+### Example Expected Output
+{
+  "review_id": "PM-REV-9001",
+  "cleaned_text": "I ordered a Prestige Electric Kettle during the sale. My name is [NAME] (order [ORDER_ID]), and you can reach me at [PHONE] or [EMAIL]. The package arrived 5 days late in Madhapur and the box was torn.",
+  "detected_sensitive_information": [
+    {"type": "NAME", "original_span_masked": true},
+    {"type": "ORDER_ID", "original_span_masked": true},
+    {"type": "PHONE", "original_span_masked": true},
+    {"type": "EMAIL", "original_span_masked": true}
+  ],
+  "anonymisation_actions": [
+    "Masked customer name with [NAME]",
+    "Masked order ID with [ORDER_ID]",
+    "Masked phone number with [PHONE]",
+    "Masked email address with [EMAIL]"
+  ],
+  "information_preserved": "Product name (Prestige Electric Kettle), sale context, 5-day late delivery, locality (Madhapur), and torn box complaint preserved verbatim.",
+  "requires_human_review": false,
+  "review_notes": "All four PII types masked cleanly without altering complaint meaning."
+}
+
+## OUTPUT FORMAT
+Return a single valid JSON object matching this exact schema:
+{
+  "review_id": "string",
+  "cleaned_text": "string",
+  "detected_sensitive_information": [
+    {"type": "NAME | PHONE | EMAIL | ORDER_ID | OTHER", "original_span_masked": true}
+  ],
+  "anonymisation_actions": ["string"],
+  "information_preserved": "string",
+  "requires_human_review": false,
+  "review_notes": "string"
+}

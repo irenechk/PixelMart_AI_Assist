@@ -1,0 +1,196 @@
+{
+  "counts": [
+    {
+      "category": "Delivery & Logistics",
+      "subcategory": "Delivery Partner Behaviour",
+      "complaint_record_count": 15,
+      "unique_review_count": 15,
+      "sale_week_unique_review_count": 9,
+      "normal_week_unique_review_count": 6,
+      "counting_notes": "Mock AI pre-verification count deduplicated by review_id."
+    },
+    {
+      "category": "Delivery & Logistics",
+      "subcategory": "Incorrect Delivery Address",
+      "complaint_record_count": 15,
+      "unique_review_count": 15,
+      "sale_week_unique_review_count": 8,
+      "normal_week_unique_review_count": 7,
+      "counting_notes": "Mock AI pre-verification count deduplicated by review_id."
+    },
+    {
+      "category": "Delivery & Logistics",
+      "subcategory": "Damaged Delivery",
+      "complaint_record_count": 13,
+      "unique_review_count": 13,
+      "sale_week_unique_review_count": 10,
+      "normal_week_unique_review_count": 3,
+      "counting_notes": "Mock AI pre-verification count deduplicated by review_id."
+    },
+    {
+      "category": "Delivery & Logistics",
+      "subcategory": "Delayed Dispatch",
+      "complaint_record_count": 12,
+      "unique_review_count": 12,
+      "sale_week_unique_review_count": 8,
+      "normal_week_unique_review_count": 4,
+      "counting_notes": "Mock AI pre-verification count deduplicated by review_id."
+    },
+    {
+      "category": "Delivery & Logistics",
+      "subcategory": "Tracking Not Updated",
+      "complaint_record_count": 11,
+      "unique_review_count": 11,
+      "sale_week_unique_review_count": 9,
+      "normal_week_unique_review_count": 2,
+      "counting_notes": "Mock AI pre-verification count deduplicated by review_id."
+    },
+    {
+      "category": "Customer Support & Return Experience",
+      "subcategory": "Cancellation / Portal Friction",
+      "complaint_record_count": 9,
+      "unique_review_count": 9,
+      "sale_week_unique_review_count": 4,
+      "normal_week_unique_review_count": 5,
+      "counting_notes": "Mock AI pre-verification count deduplicated by review_id."
+    },
+    {
+      "category": "Delivery & Logistics",
+      "subcategory": "Failed Delivery",
+      "complaint_record_count": 9,
+      "unique_review_count": 9,
+      "sale_week_unique_review_count": 7,
+      "normal_week_unique_review_count": 2,
+      "counting_notes": "Mock AI pre-verification count deduplicated by review_id."
+    },
+    {
+      "category": "Product Quality & Accuracy",
+      "subcategory": "Defective / Non-Functional Item",
+      "complaint_record_count": 9,
+      "unique_review_count": 9,
+      "sale_week_unique_review_count": 3,
+      "normal_week_unique_review_count": 6,
+      "counting_notes": "Mock AI pre-verification count deduplicated by review_id."
+    },
+    {
+      "category": "Customer Support & Return Experience",
+      "subcategory": "Unresponsive / Unhelpful Support",
+      "complaint_record_count": 7,
+      "unique_review_count": 7,
+      "sale_week_unique_review_count": 2,
+      "normal_week_unique_review_count": 5,
+      "counting_notes": "Mock AI pre-verification count deduplicated by review_id."
+    },
+    {
+      "category": "Delivery & Logistics",
+      "subcategory": "Late Delivery",
+      "complaint_record_count": 7,
+      "unique_review_count": 7,
+      "sale_week_unique_review_count": 5,
+      "normal_week_unique_review_count": 2,
+      "counting_notes": "Mock AI pre-verification count deduplicated by review_id."
+    },
+    {
+      "category": "Delivery & Logistics",
+      "subcategory": "Missing Package",
+      "complaint_record_count": 7,
+      "unique_review_count": 7,
+      "sale_week_unique_review_count": 6,
+      "normal_week_unique_review_count": 1,
+      "counting_notes": "Mock AI pre-verification count deduplicated by review_id."
+    },
+    {
+      "category": "Payment, Pricing & Refunds",
+      "subcategory": "Duplicate Charge / Payment Failure",
+      "complaint_record_count": 7,
+      "unique_review_count": 7,
+      "sale_week_unique_review_count": 0,
+      "normal_week_unique_review_count": 7,
+      "counting_notes": "Mock AI pre-verification count deduplicated by review_id."
+    },
+    {
+      "category": "Customer Support & Return Experience",
+      "subcategory": "Unfair Return Rejection",
+      "complaint_record_count": 6,
+      "unique_review_count": 6,
+      "sale_week_unique_review_count": 2,
+      "normal_week_unique_review_count": 4,
+      "counting_notes": "Mock AI pre-verification count deduplicated by review_id."
+    },
+    {
+      "category": "Payment, Pricing & Refunds",
+      "subcategory": "Billing / Hidden Charges",
+      "complaint_record_count": 5,
+      "unique_review_count": 5,
+      "sale_week_unique_review_count": 1,
+      "normal_week_unique_review_count": 4,
+      "counting_notes": "Mock AI pre-verification count deduplicated by review_id."
+    },
+    {
+      "category": "Product Quality & Accuracy",
+      "subcategory": "Missing Parts / Accessories",
+      "complaint_record_count": 5,
+      "unique_review_count": 5,
+      "sale_week_unique_review_count": 0,
+      "normal_week_unique_review_count": 5,
+      "counting_notes": "Mock AI pre-verification count deduplicated by review_id."
+    },
+    {
+      "category": "Product Quality & Accuracy",
+      "subcategory": "Not as Described",
+      "complaint_record_count": 5,
+      "unique_review_count": 5,
+      "sale_week_unique_review_count": 2,
+      "normal_week_unique_review_count": 3,
+      "counting_notes": "Mock AI pre-verification count deduplicated by review_id."
+    },
+    {
+      "category": "Payment, Pricing & Refunds",
+      "subcategory": "Refund Delay / Not Received",
+      "complaint_record_count": 4,
+      "unique_review_count": 4,
+      "sale_week_unique_review_count": 0,
+      "normal_week_unique_review_count": 4,
+      "counting_notes": "Mock AI pre-verification count deduplicated by review_id."
+    },
+    {
+      "category": "Product Quality & Accuracy",
+      "subcategory": "Counterfeit / Poor Quality",
+      "complaint_record_count": 4,
+      "unique_review_count": 4,
+      "sale_week_unique_review_count": 1,
+      "normal_week_unique_review_count": 3,
+      "counting_notes": "Mock AI pre-verification count deduplicated by review_id."
+    },
+    {
+      "category": "Customer Support & Return Experience",
+      "subcategory": "Return / Exchange Pickup Delay",
+      "complaint_record_count": 3,
+      "unique_review_count": 3,
+      "sale_week_unique_review_count": 1,
+      "normal_week_unique_review_count": 2,
+      "counting_notes": "Mock AI pre-verification count deduplicated by review_id."
+    },
+    {
+      "category": "Payment, Pricing & Refunds",
+      "subcategory": "Discount / Sale Price Discrepancy",
+      "complaint_record_count": 3,
+      "unique_review_count": 3,
+      "sale_week_unique_review_count": 1,
+      "normal_week_unique_review_count": 2,
+      "counting_notes": "Mock AI pre-verification count deduplicated by review_id."
+    },
+    {
+      "category": "Product Quality & Accuracy",
+      "subcategory": "Wrong Item / Variant Received",
+      "complaint_record_count": 3,
+      "unique_review_count": 3,
+      "sale_week_unique_review_count": 2,
+      "normal_week_unique_review_count": 1,
+      "counting_notes": "Mock AI pre-verification count deduplicated by review_id."
+    }
+  ],
+  "total_delivery_complaint_records": 89,
+  "total_unique_delivery_reviews": 58,
+  "data_quality_flags": []
+}

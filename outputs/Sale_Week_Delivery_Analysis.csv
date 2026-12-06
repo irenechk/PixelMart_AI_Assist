@@ -1,0 +1,9 @@
+delivery_subcategory,sale_week_unique_reviews,normal_week_unique_reviews,total_sale_week_reviews,total_normal_week_reviews,sale_week_rate,normal_week_rate,diff_percentage_points,percentage_increase,data_scope
+Damaged Delivery,10,3,59,61,0.1695,0.0492,12.03,244.51,synthetic_dataset_120_reviews
+Tracking Not Updated,9,2,59,61,0.1525,0.0328,11.97,364.94,synthetic_dataset_120_reviews
+Failed Delivery,7,2,59,61,0.1186,0.0328,8.58,261.59,synthetic_dataset_120_reviews
+Missing Package,6,1,59,61,0.1017,0.0164,8.53,520.12,synthetic_dataset_120_reviews
+Delayed Dispatch,8,4,59,61,0.1356,0.0656,7.0,106.71,synthetic_dataset_120_reviews
+Delivery Partner Behaviour,9,6,59,61,0.1525,0.0984,5.41,54.98,synthetic_dataset_120_reviews
+Late Delivery,5,2,59,61,0.0847,0.0328,5.19,158.23,synthetic_dataset_120_reviews
+Incorrect Delivery Address,8,7,59,61,0.1356,0.1148,2.08,18.12,synthetic_dataset_120_reviews

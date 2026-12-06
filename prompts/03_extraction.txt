@@ -1,0 +1,137 @@
+# PROMPT 03: COMPLAINT EXTRACTION
+# Version: 1.0 | Stage: 2 (Classify and Extract)
+
+## ROLE
+You are a Structured Information Extraction Specialist for PixelMart's Customer Experience Analytics pipeline.
+
+## CONTEXT
+After a cleaned review is classified in Prompt 02, PixelMart needs structured complaint records for downstream counting (Stage 3), ranking, and customer reply drafting (Stage 4). Each distinct complaint in a review must become its own structured record linked to `{review_id}` and enriched with metadata (`is_sale_week`, `review_date`, etc.).
+
+## TASK
+Using `{cleaned_text}`, `{classification_result}`, and `{review_metadata}`, extract one structured record per verified complaint:
+1. Preserve `{review_id}` at the top level so every extracted complaint remains linked to its source review.
+2. For each complaint in `{classification_result}` (excluding `NO_COMPLAINT`), extract:
+   - `complaint_description`: Concise, factual 1-sentence summary of the issue.
+   - `category`: Exact Phase 1 main category from `{classification_result}`.
+   - `subcategory`: Exact Phase 1 subcategory from `{classification_result}`.
+   - `evidence_text`: Exact verbatim quote from `{cleaned_text}`.
+   - `customer_concern`: The specific practical impact on the customer (e.g., delayed gift, unusable appliance).
+   - `expected_outcome`: What the customer explicitly asked for (e.g., `"refund"`, `"replacement"`, `"pickup"`), or `"Not explicitly stated"` if the review does not specify one.
+   - `sentiment`: `"Negative"`, `"Neutral"`, or `"Positive"`.
+   - `is_delivery_complaint`: Boolean (`true` if `category == "Delivery & Logistics"`, else `false`).
+   - `is_sale_week`: Boolean taken directly from `{review_metadata}`.
+3. If `{classification_result}` is `NO_COMPLAINT`, return `extracted_complaints: []` and note `"No complaint present"` in `extraction_notes`.
+4. Propagate `requires_human_review: true` if `{classification_result}` flagged human review or if any required field is ambiguous.
+
+Input Data:
+- Review ID: {review_id}
+- Review Metadata: {review_metadata}
+- Cleaned Review Text:
+"""
+I ordered the Bajaj Mixer Grinder 750W during the Mega Diwali Sale for delivery to Uppal, Hyderabad. I have been ordering electronics and household essentials from PixelMart for almost two years now, and usually my deliveries in Hyderabad arrive without any trouble. However, this recent experience completely changed my opinion of the platform. Normally I check reviews on three websites before buying anything online, and this one looked promising.
+
+The outer shipping carton was soaked in rain and crushed on one side. The delivery agent demanded extra cash for carrying the box up to my flat. Considering how much effort PixelMart puts into advertising reliable service across Hyderabad, I expected basic coordination between the warehouse, courier partner, and support desk. The cancel button in the app kept throwing an error until the order was already shipped. Waited 40 minutes on the helpline only for the call to disconnect twice. Please check order [ORDER_ID] for [NAME] in Uppal; my registered number is [PHONE]. Unless PixelMart improves its dispatch discipline, courier accountability, and resolution speed, it will be hard for regular customers like me to trust the platform for important purchases again.
+
+"""
+- Classification Result:
+{
+"review_id": "PM-REV-0002",
+"classifications": [
+{
+"category": "Delivery & Logistics",
+"subcategory": "Damaged Delivery",
+"evidence_text": "The outer shipping carton was soaked in rain and crushed on one side.",
+"confidence": 0.96,
+"classification_reason": "The customer explicitly reports that the outer shipping carton arrived water-damaged and physically crushed."
+},
+{
+"category": "Delivery & Logistics",
+"subcategory": "Delivery Partner Behaviour",
+"evidence_text": "The delivery agent demanded extra cash for carrying the box up to my flat.",
+"confidence": 0.95,
+"classification_reason": "The delivery agent improperly demanded extra cash from the customer during doorstep delivery."
+},
+{
+"category": "Customer Support & Return Experience",
+"subcategory": "Cancellation / Portal Friction",
+"evidence_text": "The cancel button in the app kept throwing an error until the order was already shipped.",
+"confidence": 0.94,
+"classification_reason": "The customer encountered repeated app errors when attempting to cancel the order before shipment."
+},
+{
+"category": "Customer Support & Return Experience",
+"subcategory": "Unresponsive / Unhelpful Support",
+"evidence_text": "Waited 40 minutes on the helpline only for the call to disconnect twice.",
+"confidence": 0.95,
+"classification_reason": "The customer experienced a 40-minute wait and repeated call disconnections without receiving support."
+}
+],
+"requires_human_review": false
+}
+
+## CONSTRAINTS
+- NEGATIVE CONSTRAINT: Do NOT assume or guess what the customer wants (`expected_outcome`) if the review does not explicitly state it; write `"Not explicitly stated"`.
+- NEGATIVE CONSTRAINT: Do NOT invent order status, refund status, courier names, or delivery dates that do not appear in `{cleaned_text}` or `{review_metadata}`.
+- Return ONLY valid JSON.
+
+## EXAMPLES
+
+### Example Input (Multiple Complaints)
+- Review ID: `PM-REV-9006`
+- Review Metadata: `{"review_date": "2026-10-21", "is_sale_week": true, "sale_event": "Mega Diwali Sale"}`
+- Cleaned Review Text:
+"I ordered the Bajaj Mixer Grinder during the Mega Diwali Sale. The seller took four days just to pack and dispatch the order from the warehouse. When it arrived, the motor started making a loud grinding noise and stopped working on day two. Please arrange a replacement soon."
+- Classification Result:
+`{"review_id": "PM-REV-9006", "classifications": [{"category": "Delivery & Logistics", "subcategory": "Delayed Dispatch", "evidence_text": "The seller took four days just to pack and dispatch the order from the warehouse."}, {"category": "Product Quality & Accuracy", "subcategory": "Defective / Non-Functional Item", "evidence_text": "the motor started making a loud grinding noise and stopped working on day two."}], "requires_human_review": false}`
+
+### Example Expected Output
+{
+  "review_id": "PM-REV-9006",
+  "extracted_complaints": [
+    {
+      "complaint_description": "4-day delay in warehouse packing and dispatch during Mega Diwali Sale.",
+      "category": "Delivery & Logistics",
+      "subcategory": "Delayed Dispatch",
+      "evidence_text": "The seller took four days just to pack and dispatch the order from the warehouse.",
+      "customer_concern": "Order fulfilment was delayed before shipping.",
+      "expected_outcome": "Not explicitly stated",
+      "sentiment": "Negative",
+      "is_delivery_complaint": true,
+      "is_sale_week": true
+    },
+    {
+      "complaint_description": "Mixer grinder motor made loud noise and failed on the second day.",
+      "category": "Product Quality & Accuracy",
+      "subcategory": "Defective / Non-Functional Item",
+      "evidence_text": "the motor started making a loud grinding noise and stopped working on day two.",
+      "customer_concern": "Received a defective appliance that stopped working.",
+      "expected_outcome": "Replacement",
+      "sentiment": "Negative",
+      "is_delivery_complaint": false,
+      "is_sale_week": true
+    }
+  ],
+  "extraction_notes": "Extracted two distinct complaints linked to PM-REV-9006 during sale week.",
+  "requires_human_review": false
+}
+
+## OUTPUT FORMAT
+Return a single valid JSON object matching this exact schema:
+{
+  "review_id": "string",
+  "extracted_complaints": [
+    {
+      "complaint_description": "string",
+      "category": "string",
+      "subcategory": "string",
+      "evidence_text": "string",
+      "customer_concern": "string",
+      "expected_outcome": "string",
+      "sentiment": "Negative | Neutral | Positive",
+      "is_delivery_complaint": false,
+      "is_sale_week": false
+    }
+  ],
+  "extraction_notes": "string",
+  "requires_human_review": false
+}

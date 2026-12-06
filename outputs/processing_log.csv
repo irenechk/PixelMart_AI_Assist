@@ -1,0 +1,333 @@
+timestamp,review_id,stage,provider,execution_mode,status,details
+2026-12-05T08:11:06+00:00,PM-REV-0001,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0001,stage_2_merge,mock,mock_demonstration,FLAGGED_HUMAN_REVIEW,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0002,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0002,stage_2_merge,mock,mock_demonstration,PASS,"chunks=3, complaints=4"
+2026-12-05T08:11:06+00:00,PM-REV-0003,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0003,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0004,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0004,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0005,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0005,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=2"
+2026-12-05T08:11:06+00:00,PM-REV-0006,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0006,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0007,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0007,stage_2_merge,mock,mock_demonstration,PASS,"chunks=2, complaints=2"
+2026-12-05T08:11:06+00:00,PM-REV-0008,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0008,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0009,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0009,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=2"
+2026-12-05T08:11:06+00:00,PM-REV-0010,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0010,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=2"
+2026-12-05T08:11:06+00:00,PM-REV-0011,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0011,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0012,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0012,stage_2_merge,mock,mock_demonstration,PASS,"chunks=3, complaints=4"
+2026-12-05T08:11:06+00:00,PM-REV-0013,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0013,stage_2_merge,mock,mock_demonstration,PASS,"chunks=3, complaints=4"
+2026-12-05T08:11:06+00:00,PM-REV-0014,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0014,stage_2_merge,mock,mock_demonstration,PASS,"chunks=3, complaints=4"
+2026-12-05T08:11:06+00:00,PM-REV-0015,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0015,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=2"
+2026-12-05T08:11:06+00:00,PM-REV-0016,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0016,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0017,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0017,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=2"
+2026-12-05T08:11:06+00:00,PM-REV-0018,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0018,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0019,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0019,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0020,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0020,stage_2_merge,mock,mock_demonstration,PASS,"chunks=2, complaints=2"
+2026-12-05T08:11:06+00:00,PM-REV-0021,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0021,stage_2_merge,mock,mock_demonstration,FLAGGED_HUMAN_REVIEW,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0022,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0022,stage_2_merge,mock,mock_demonstration,PASS,"chunks=3, complaints=4"
+2026-12-05T08:11:06+00:00,PM-REV-0023,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0023,stage_2_merge,mock,mock_demonstration,PASS,"chunks=3, complaints=4"
+2026-12-05T08:11:06+00:00,PM-REV-0024,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0024,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0025,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0025,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0026,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0026,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0027,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0027,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0028,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0028,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0029,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0029,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0030,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0030,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0031,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0031,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0032,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0032,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0033,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0033,stage_2_merge,mock,mock_demonstration,PASS,"chunks=3, complaints=4"
+2026-12-05T08:11:06+00:00,PM-REV-0034,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0034,stage_2_merge,mock,mock_demonstration,PASS,"chunks=2, complaints=3"
+2026-12-05T08:11:06+00:00,PM-REV-0035,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0035,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=2"
+2026-12-05T08:11:06+00:00,PM-REV-0036,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0036,stage_2_merge,mock,mock_demonstration,PASS,"chunks=3, complaints=4"
+2026-12-05T08:11:06+00:00,PM-REV-0037,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0037,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0038,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0038,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0039,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0039,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0040,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0040,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0041,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0041,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0042,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0042,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0043,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0043,stage_2_merge,mock,mock_demonstration,FLAGGED_HUMAN_REVIEW,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0044,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0044,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0045,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0045,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0046,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0046,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0047,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0047,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0048,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0048,stage_2_merge,mock,mock_demonstration,PASS,"chunks=3, complaints=4"
+2026-12-05T08:11:06+00:00,PM-REV-0049,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0049,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0050,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0050,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0051,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0051,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0052,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0052,stage_2_merge,mock,mock_demonstration,PASS,"chunks=2, complaints=2"
+2026-12-05T08:11:06+00:00,PM-REV-0053,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0053,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0054,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0054,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0055,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0055,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0056,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0056,stage_2_merge,mock,mock_demonstration,PASS,"chunks=3, complaints=3"
+2026-12-05T08:11:06+00:00,PM-REV-0057,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0057,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0058,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0058,stage_2_merge,mock,mock_demonstration,PASS,"chunks=2, complaints=2"
+2026-12-05T08:11:06+00:00,PM-REV-0059,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0059,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0060,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0060,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0061,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0061,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0062,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0062,stage_2_merge,mock,mock_demonstration,PASS,"chunks=3, complaints=2"
+2026-12-05T08:11:06+00:00,PM-REV-0063,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0063,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0064,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0064,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0065,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0065,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0066,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0066,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=2"
+2026-12-05T08:11:06+00:00,PM-REV-0067,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0067,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0068,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0068,stage_2_merge,mock,mock_demonstration,PASS,"chunks=3, complaints=4"
+2026-12-05T08:11:06+00:00,PM-REV-0069,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0069,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0070,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0070,stage_2_merge,mock,mock_demonstration,PASS,"chunks=3, complaints=3"
+2026-12-05T08:11:06+00:00,PM-REV-0071,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0071,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0072,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0072,stage_2_merge,mock,mock_demonstration,PASS,"chunks=2, complaints=2"
+2026-12-05T08:11:06+00:00,PM-REV-0073,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0073,stage_2_merge,mock,mock_demonstration,PASS,"chunks=3, complaints=4"
+2026-12-05T08:11:06+00:00,PM-REV-0074,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0074,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0075,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0075,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0076,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0076,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0077,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0077,stage_2_merge,mock,mock_demonstration,PASS,"chunks=3, complaints=4"
+2026-12-05T08:11:06+00:00,PM-REV-0078,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0078,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0079,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0079,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0080,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0080,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0081,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0081,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0082,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0082,stage_2_merge,mock,mock_demonstration,PASS,"chunks=3, complaints=4"
+2026-12-05T08:11:06+00:00,PM-REV-0083,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0083,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0084,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0084,stage_2_merge,mock,mock_demonstration,FLAGGED_HUMAN_REVIEW,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0085,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0085,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=2"
+2026-12-05T08:11:06+00:00,PM-REV-0086,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0086,stage_2_merge,mock,mock_demonstration,FLAGGED_HUMAN_REVIEW,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0087,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0087,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0088,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0088,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0089,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0089,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0090,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0090,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0091,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0091,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0092,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0092,stage_2_merge,mock,mock_demonstration,PASS,"chunks=2, complaints=2"
+2026-12-05T08:11:06+00:00,PM-REV-0093,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0093,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0094,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0094,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0095,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0095,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0096,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0096,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=2"
+2026-12-05T08:11:06+00:00,PM-REV-0097,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0097,stage_2_merge,mock,mock_demonstration,PASS,"chunks=3, complaints=4"
+2026-12-05T08:11:06+00:00,PM-REV-0098,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0098,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=2"
+2026-12-05T08:11:06+00:00,PM-REV-0099,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0099,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0100,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0100,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0101,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0101,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0102,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0102,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0103,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0103,stage_2_merge,mock,mock_demonstration,PASS,"chunks=2, complaints=3"
+2026-12-05T08:11:06+00:00,PM-REV-0104,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0104,stage_2_merge,mock,mock_demonstration,PASS,"chunks=2, complaints=3"
+2026-12-05T08:11:06+00:00,PM-REV-0105,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0105,stage_2_merge,mock,mock_demonstration,PASS,"chunks=3, complaints=4"
+2026-12-05T08:11:06+00:00,PM-REV-0106,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0106,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0107,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0107,stage_2_merge,mock,mock_demonstration,FLAGGED_HUMAN_REVIEW,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0108,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0108,stage_2_merge,mock,mock_demonstration,PASS,"chunks=2, complaints=2"
+2026-12-05T08:11:06+00:00,PM-REV-0109,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0109,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0110,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0110,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0111,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0111,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0112,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0112,stage_2_merge,mock,mock_demonstration,FLAGGED_HUMAN_REVIEW,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0113,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0113,stage_2_merge,mock,mock_demonstration,PASS,"chunks=3, complaints=3"
+2026-12-05T08:11:06+00:00,PM-REV-0114,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0114,stage_2_merge,mock,mock_demonstration,FLAGGED_HUMAN_REVIEW,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0115,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0115,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,PM-REV-0116,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0116,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0117,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0117,stage_2_merge,mock,mock_demonstration,PASS,"chunks=2, complaints=2"
+2026-12-05T08:11:06+00:00,PM-REV-0118,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0118,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=2"
+2026-12-05T08:11:06+00:00,PM-REV-0119,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0119,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=0"
+2026-12-05T08:11:06+00:00,PM-REV-0120,stage_1_cleaning,mock,mock_demonstration,PASS,Mock regex cleaning complete.
+2026-12-05T08:11:06+00:00,PM-REV-0120,stage_2_merge,mock,mock_demonstration,PASS,"chunks=1, complaints=1"
+2026-12-05T08:11:06+00:00,ALL,stage_3_ai_counting,mock,mock_demonstration,PASS,AI pre-verification counts generated.
+2026-12-05T08:11:06+00:00,ALL,stage_3_programmatic_verify,mock,mock_demonstration,PASS,Verified 21 subcategories.
+2026-12-05T08:11:06+00:00,PM-REV-0001,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Unclear complaint requires human agent review before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0002,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0005,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0006,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0007,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0008,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0009,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Mandatory human approval before publishing reply.
+2026-12-05T08:11:06+00:00,PM-REV-0010,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0011,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Mandatory human approval before publishing reply.
+2026-12-05T08:11:06+00:00,PM-REV-0012,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0013,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Mandatory human approval before publishing reply.
+2026-12-05T08:11:06+00:00,PM-REV-0014,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0015,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0017,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0018,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Mandatory human approval before publishing reply.
+2026-12-05T08:11:06+00:00,PM-REV-0019,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0020,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0021,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Unclear complaint requires human agent review before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0022,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Mandatory human approval before publishing reply.
+2026-12-05T08:11:06+00:00,PM-REV-0023,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0024,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Mandatory human approval before publishing reply.
+2026-12-05T08:11:06+00:00,PM-REV-0025,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0026,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0027,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify payment gateway/refund status and avoid unconfirmed refund dates.
+2026-12-05T08:11:06+00:00,PM-REV-0028,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Mandatory human approval before publishing reply.
+2026-12-05T08:11:06+00:00,PM-REV-0031,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0032,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Mandatory human approval before publishing reply.
+2026-12-05T08:11:06+00:00,PM-REV-0033,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify payment gateway/refund status and avoid unconfirmed refund dates.
+2026-12-05T08:11:06+00:00,PM-REV-0034,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0035,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0036,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Mandatory human approval before publishing reply.
+2026-12-05T08:11:06+00:00,PM-REV-0037,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0038,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0039,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify payment gateway/refund status and avoid unconfirmed refund dates.
+2026-12-05T08:11:06+00:00,PM-REV-0043,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Unclear complaint requires human agent review before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0044,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify payment gateway/refund status and avoid unconfirmed refund dates.
+2026-12-05T08:11:06+00:00,PM-REV-0046,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0047,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Mandatory human approval before publishing reply.
+2026-12-05T08:11:06+00:00,PM-REV-0048,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0050,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Mandatory human approval before publishing reply.
+2026-12-05T08:11:06+00:00,PM-REV-0051,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Mandatory human approval before publishing reply.
+2026-12-05T08:11:06+00:00,PM-REV-0052,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0053,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify payment gateway/refund status and avoid unconfirmed refund dates.
+2026-12-05T08:11:06+00:00,PM-REV-0054,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0056,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify payment gateway/refund status and avoid unconfirmed refund dates.
+2026-12-05T08:11:06+00:00,PM-REV-0058,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Mandatory human approval before publishing reply.
+2026-12-05T08:11:06+00:00,PM-REV-0061,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0062,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0063,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0064,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify payment gateway/refund status and avoid unconfirmed refund dates.
+2026-12-05T08:11:06+00:00,PM-REV-0066,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0068,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0070,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0072,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0073,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0074,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0075,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0076,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Mandatory human approval before publishing reply.
+2026-12-05T08:11:06+00:00,PM-REV-0077,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0078,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Mandatory human approval before publishing reply.
+2026-12-05T08:11:06+00:00,PM-REV-0082,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify payment gateway/refund status and avoid unconfirmed refund dates.
+2026-12-05T08:11:06+00:00,PM-REV-0083,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0084,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Unclear complaint requires human agent review before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0085,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0086,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Unclear complaint requires human agent review before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0089,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0091,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Mandatory human approval before publishing reply.
+2026-12-05T08:11:06+00:00,PM-REV-0092,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0095,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0096,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0097,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0098,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0099,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0102,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0103,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0104,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0105,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0106,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0107,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Unclear complaint requires human agent review before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0108,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Mandatory human approval before publishing reply.
+2026-12-05T08:11:06+00:00,PM-REV-0109,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Mandatory human approval before publishing reply.
+2026-12-05T08:11:06+00:00,PM-REV-0110,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0111,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0112,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Unclear complaint requires human agent review before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0113,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0114,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Unclear complaint requires human agent review before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0115,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Mandatory human approval before publishing reply.
+2026-12-05T08:11:06+00:00,PM-REV-0117,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.
+2026-12-05T08:11:06+00:00,PM-REV-0118,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify payment gateway/refund status and avoid unconfirmed refund dates.
+2026-12-05T08:11:06+00:00,PM-REV-0120,stage_4_reply,mock,mock_demonstration,PENDING_HUMAN_APPROVAL,Human agent must verify internal courier tracking before sending.

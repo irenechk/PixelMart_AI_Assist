@@ -1,0 +1,88 @@
+# PROMPT 04: COMPLAINT COUNTING
+# Version: 1.0 | Stage: 3 (Verify Counts — AI Pre-Verification Count)
+
+## ROLE
+You are a Quantitative Data Analyst for PixelMart's Customer Experience Operations team.
+
+## CONTEXT
+In Stage 3 of the PixelMart workflow, AI-generated complaint counts are produced from `{extracted_complaints}` and `{review_metadata}` so they can be independently cross-checked against deterministic spreadsheet formulas (`COUNTIF` / `COUNTIFS`). Accurate counting is essential to answer *"Which delivery complaints rise during sale weeks?"* without double-counting repeated mentions or chunked long reviews.
+
+Approved Taxonomy Reference:
+{category_taxonomy}
+
+## TASK
+Aggregate `{extracted_complaints}` and `{review_metadata}` by `(category, subcategory)` following these strict counting rules:
+1. Distinguish **complaint record count** (or mention count) from **unique review count**:
+   - If the same `review_id` mentions the same `(category, subcategory)` multiple times—or across multiple chunks (`chunk_id`)—count it as **1 unique review** in `unique_review_count`.
+   - If one `review_id` contains two *different* subcategories (e.g., `Late Delivery` and `Damaged Delivery`), count that `review_id` once in each relevant subcategory, while noting main-category unique review totals separately if needed.
+2. Count `sale_week_unique_review_count` and `normal_week_unique_review_count` separately using `is_sale_week` from `{review_metadata}`.
+3. Track delivery complaints (`is_delivery_complaint == true`) clearly by subcategory.
+4. Do not combine different subcategories into a single row without explaining the grouping in `counting_notes`.
+5. If any records have missing `review_id`, missing `is_sale_week`, or unrecognised categories, flag the inconsistency in `data_quality_flags` instead of guessing.
+
+Input Data:
+- Extracted Complaints:
+{extracted_complaints}
+- Review Metadata:
+{review_metadata}
+
+## CONSTRAINTS
+- NEGATIVE CONSTRAINT: Do NOT invent, estimate, or extrapolate missing counts. If the supplied records are incomplete or inconsistent, flag the problem explicitly.
+- NEGATIVE CONSTRAINT: Do NOT count multiple chunks of the same `review_id` as multiple unique reviews.
+- Return ONLY valid JSON.
+
+## EXAMPLES
+
+### Example Input (Small Dataset)
+- Extracted Complaints:
+  1. `review_id: "PM-REV-01"`, `category: "Delivery & Logistics"`, `subcategory: "Late Delivery"`, `is_sale_week: true` (from Chunk C1)
+  2. `review_id: "PM-REV-01"`, `category: "Delivery & Logistics"`, `subcategory: "Late Delivery"`, `is_sale_week: true` (repeated mention in Chunk C2)
+  3. `review_id: "PM-REV-01"`, `category: "Delivery & Logistics"`, `subcategory: "Damaged Delivery"`, `is_sale_week: true` (from Chunk C2)
+  4. `review_id: "PM-REV-02"`, `category: "Delivery & Logistics"`, `subcategory: "Late Delivery"`, `is_sale_week: false`
+- Review Metadata: `PM-REV-01 (is_sale_week=true)`, `PM-REV-02 (is_sale_week=false)`
+
+### Example Expected Output
+{
+  "counts": [
+    {
+      "category": "Delivery & Logistics",
+      "subcategory": "Late Delivery",
+      "complaint_record_count": 3,
+      "unique_review_count": 2,
+      "sale_week_unique_review_count": 1,
+      "normal_week_unique_review_count": 1,
+      "counting_notes": "PM-REV-01 appeared in 2 chunks for Late Delivery but is counted once as a unique review; PM-REV-02 counted once in normal week."
+    },
+    {
+      "category": "Delivery & Logistics",
+      "subcategory": "Damaged Delivery",
+      "complaint_record_count": 1,
+      "unique_review_count": 1,
+      "sale_week_unique_review_count": 1,
+      "normal_week_unique_review_count": 0,
+      "counting_notes": "Distinct subcategory from PM-REV-01 counted once."
+    }
+  ],
+  "total_delivery_complaint_records": 4,
+  "total_unique_delivery_reviews": 2,
+  "data_quality_flags": []
+}
+
+## OUTPUT FORMAT
+Return a single valid JSON object matching this exact schema:
+{
+  "counts": [
+    {
+      "category": "string",
+      "subcategory": "string",
+      "complaint_record_count": 0,
+      "unique_review_count": 0,
+      "sale_week_unique_review_count": 0,
+      "normal_week_unique_review_count": 0,
+      "counting_notes": "string"
+    }
+  ],
+  "total_delivery_complaint_records": 0,
+  "total_unique_delivery_reviews": 0,
+  "data_quality_flags": ["string"]
+}

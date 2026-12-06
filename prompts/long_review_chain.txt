@@ -1,0 +1,84 @@
+# LONG-REVIEW PROMPT CHAIN SPECIFICATION
+# Version: 1.0 | Reference: docs/Long_Review_Processing.md
+
+## PURPOSE
+This specification explains how the six operational prompts (`01_cleaning.txt` through `06_reply.txt`) work together when a PixelMart customer review is long (over 120 words, up to 300 words). It ensures long reviews are processed without losing context or double-counting complaints.
+
+---
+
+## 1. Review Splitting Rules
+- **Threshold:** Reviews with `word_count <= 120` run directly through `01_cleaning.txt` -> `02_classification.txt` -> `03_extraction.txt`.
+- **Long Reviews (`word_count > 120`, max `300`):** Routed to the Long-Review Prompt Chain before classification and extraction.
+- **Target Chunk Size:** **50–110 words** per chunk (typically 2–4 sentences), producing 2–4 chunks for a 150–300 word review.
+
+## 2. Sentence-Aware Chunking
+- Splitting **never** cuts mid-sentence or mid-word.
+- Chunks break strictly at sentence-ending punctuation (`.`, `!`, `?`) or paragraph boundaries (`\n\n`).
+
+## 3. Overlap and Shared Context
+- **1-Sentence Trailing Overlap:** The last sentence of Chunk `k` is prepended as `[CONTEXT_OVERLAP]` to Chunk `k+1` so cause-and-effect links across paragraphs are preserved.
+- **Global Header:** Every chunk receives a 1-line header carrying `review_id`, `is_sale_week`, `sale_event`, and `total_chunks`.
+
+## 4. Original Review ID Preservation
+- Every chunk keeps the exact parent `review_id` (e.g., `PM-REV-0002`) from `synthetic_reviews.csv`.
+
+## 5. Unique Chunk IDs
+- Each chunk is assigned a unique `chunk_id` in the format `<review_id>-C1`, `<review_id>-C2`, `<review_id>-C3`, etc.
+
+## 6. Chunk-Level Cleaning (`01_cleaning.txt`)
+- For long reviews, `01_cleaning.txt` may be run either on the full review (preferred, up to 300 words) or per chunk if needed, masking `[NAME]`, `[PHONE]`, `[EMAIL]`, and `[ORDER_ID]` before any chunk enters Stage 2.
+- If run per chunk, `review_id` and `chunk_id` are both preserved in the output.
+
+## 7. Chunk-Level Classification (`02_classification.txt`)
+- Each cleaned chunk (`chunk_id`) is passed independently to `02_classification.txt`.
+- If a chunk is purely introductory or neutral filler, it returns `NO_COMPLAINT` for that chunk without forcing a complaint tag.
+- If a chunk contains multiple complaints, multi-label classification records all of them with verbatim `evidence_text`.
+
+## 8. Chunk-Level Complaint Extraction (`03_extraction.txt`)
+- Each chunk's classifications are passed to `03_extraction.txt` (carrying `review_id`, `chunk_id`, and `review_metadata`).
+- `03_extraction.txt` produces chunk-level complaint records linked to `(review_id, chunk_id)`.
+
+## 9. Merging Chunk-Level Results
+- Before Stage 3 counting, all chunk-level outputs sharing the same `review_id` are merged into a single review-level record:
+  - Combine `extracted_complaints` across all chunks (`C1..Cn`) of that `review_id`.
+  - Ignore chunk-level `NO_COMPLAINT` entries if other chunks of the same review contain valid complaints.
+  - Propagate `requires_human_review = true` if **any** chunk flagged human review.
+
+## 10. Deduplication Across Chunks
+- **Why duplicates happen:** Overlap sentences or customers repeating their main frustration in the closing paragraph can cause the same complaint to appear in two chunks.
+- **Deduplication Rule:** Group merged complaints by `(review_id, category, subcategory)`.
+  - If two chunks produce the same `(review_id, category, subcategory)` for the same underlying incident, merge them into **one** review-level complaint record and retain the clearest verbatim `evidence_text`.
+  - Distinct subcategories (e.g., `Damaged Delivery` in `C1` and `Late Delivery` in `C2`) are both preserved.
+
+## 11. Final Review-Level Validation (Gate 2) & Counting Distinction
+- **Chunk-Level Processing vs. Review-Level Counting:**
+  - `02_classification.txt` and `03_extraction.txt` operate at the **chunk level** for long reviews.
+  - `04_counting.txt` and `05_ranking.txt` operate strictly at the **review level** (`unique_review_count` by `review_id`).
+  - A review split into 3 chunks **never** counts as 3 unique reviews in `04_counting.txt`.
+- **Gate 2 Validation:** Confirm all chunks `C1..Cn` are present, zero duplicate `(review_id, category, subcategory)` keys remain, and every `evidence_text` exists verbatim in the parent `cleaned_text`.
+
+---
+
+## ILLUSTRATIVE EXAMPLE (LONG REVIEW SPLIT & MERGE)
+*(Illustrative example only — not an executed LLM output)*
+
+### Original Cleaned Review (`PM-REV-SYNTH-L1`, `is_sale_week: true`, 168 words)
+> "I ordered a Mixer Grinder during the Mega Diwali Sale for delivery to Uppal, Hyderabad. Usually PixelMart delivers quickly, so I trusted this order for a family function.
+>
+> The outer shipping carton was soaked in rain and crushed on one side. The delivery agent demanded extra cash for carrying the box up to my flat.
+>
+> Later, I waited 40 minutes on the helpline only for the call to disconnect twice. Please fix your sale-week delivery and support."
+
+### Step A — Sentence-Safe Chunks
+- `PM-REV-SYNTH-L1-C1` (32 words): Intro + sale-week context (`NO_COMPLAINT`).
+- `PM-REV-SYNTH-L1-C2` (30 words, overlap: intro last sentence): *"The outer shipping carton was soaked in rain and crushed on one side. The delivery agent demanded extra cash for carrying the box up to my flat."*
+  -> Extracts: `(Delivery & Logistics, Damaged Delivery)` and `(Delivery & Logistics, Delivery Partner Behaviour)`.
+- `PM-REV-SYNTH-L1-C3` (27 words, overlap: `C2` last sentence): *"Later, I waited 40 minutes on the helpline only for the call to disconnect twice. Please fix your sale-week delivery and support."*
+  -> Extracts: `(Customer Support & Return Experience, Unresponsive / Unhelpful Support)`.
+
+### Step B — Merged Review-Level Result (`PM-REV-SYNTH-L1`)
+- **Unique Complaints Retained (3):**
+  1. `Delivery & Logistics` — `Damaged Delivery`
+  2. `Delivery & Logistics` — `Delivery Partner Behaviour`
+  3. `Customer Support & Return Experience` — `Unresponsive / Unhelpful Support`
+- **Counting Impact in `04_counting.txt`:** `PM-REV-SYNTH-L1` counts as **1 unique review** in `Delivery & Logistics` (sale week) and **1 unique review** in `Customer Support & Return Experience` (sale week)—never 3 reviews despite having 3 chunks.

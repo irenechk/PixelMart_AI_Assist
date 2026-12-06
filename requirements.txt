@@ -1,0 +1,2 @@
+# PixelMart Customer Review Insight and Reply Assistant (Phase 4)
+openpyxl>=3.1.2

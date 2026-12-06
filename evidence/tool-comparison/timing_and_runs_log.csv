@@ -1,0 +1,31 @@
+tool_name,model_name,timestamp_utc,prompt_version,stage,review_ids,input_word_count,execution_time_sec,errors_or_incomplete,human_intervention,status
+ChatGPT,GPT-6,,v1.0,Cleaning,PM-REV-0002,191,,,No correction to model output recorded; outputs reviewed against ground truth,EXECUTED_IN_CHAT
+ChatGPT,GPT-6,,v1.0,Classification,PM-REV-0002,191,,,No correction to model output recorded; outputs reviewed against ground truth,EXECUTED_IN_CHAT
+ChatGPT,GPT-6,,v1.0,Extraction,PM-REV-0002,191,,,No correction to model output recorded; outputs reviewed against ground truth,EXECUTED_IN_CHAT
+ChatGPT,GPT-6,,v1.0,Cleaning,PM-REV-0003,31,,,No correction to model output recorded; outputs reviewed against ground truth,EXECUTED_IN_CHAT
+ChatGPT,GPT-6,,v1.0,Classification,PM-REV-0003,31,,,No correction to model output recorded; outputs reviewed against ground truth,EXECUTED_IN_CHAT
+ChatGPT,GPT-6,,v1.0,Extraction,PM-REV-0003,31,,,No correction to model output recorded; outputs reviewed against ground truth,EXECUTED_IN_CHAT
+ChatGPT,GPT-6,,v1.0,Cleaning,PM-REV-0007,171,,,No correction to model output recorded; outputs reviewed against ground truth,EXECUTED_IN_CHAT
+ChatGPT,GPT-6,,v1.0,Classification,PM-REV-0007,171,,,No correction to model output recorded; outputs reviewed against ground truth,EXECUTED_IN_CHAT
+ChatGPT,GPT-6,,v1.0,Extraction,PM-REV-0007,171,,,No correction to model output recorded; outputs reviewed against ground truth,EXECUTED_IN_CHAT
+ChatGPT,GPT-6,,v1.0,Cleaning,PM-REV-0009,40,,,No correction to model output recorded; outputs reviewed against ground truth,EXECUTED_IN_CHAT
+ChatGPT,GPT-6,,v1.0,Classification,PM-REV-0009,40,,,No correction to model output recorded; outputs reviewed against ground truth,EXECUTED_IN_CHAT
+ChatGPT,GPT-6,,v1.0,Extraction,PM-REV-0009,40,,,No correction to model output recorded; outputs reviewed against ground truth,EXECUTED_IN_CHAT
+ChatGPT,GPT-6,,v1.0,Cleaning,PM-REV-0010,62,,,No correction to model output recorded; outputs reviewed against ground truth,EXECUTED_IN_CHAT
+ChatGPT,GPT-6,,v1.0,Classification,PM-REV-0010,62,,,No correction to model output recorded; outputs reviewed against ground truth,EXECUTED_IN_CHAT
+ChatGPT,GPT-6,,v1.0,Extraction,PM-REV-0010,62,,,No correction to model output recorded; outputs reviewed against ground truth,EXECUTED_IN_CHAT
+Google Gemini,Auto (exact model not displayed),2026-12-05,v1.0,Cleaning,PM-REV-0002,190,,,Executed in Gemini web UI; no retry recorded.,EXECUTED_IN_CHAT
+Google Gemini,Auto (exact model not displayed),2026-12-05,v1.0,Classification,PM-REV-0002,190,,,Executed in Gemini web UI; no retry recorded.,EXECUTED_IN_CHAT
+Google Gemini,Auto (exact model not displayed),2026-12-05,v1.0,Extraction,PM-REV-0002,190,,,Used word extortion and inferred expected_outcome=Order check; category/subcategories match ground truth.,EXECUTED_IN_CHAT
+Google Gemini,Auto (exact model not displayed),2026-12-05,v1.0,Cleaning,PM-REV-0003,31,,,Executed in Gemini web UI; no retry recorded.,EXECUTED_IN_CHAT
+Google Gemini,Auto (exact model not displayed),2026-12-05,v1.0,Classification,PM-REV-0003,31,,,Executed in Gemini web UI; no retry recorded.,EXECUTED_IN_CHAT
+Google Gemini,Auto (exact model not displayed),2026-12-05,v1.0,Extraction,PM-REV-0003,31,,,Executed in Gemini web UI; no retry recorded.,EXECUTED_IN_CHAT
+Google Gemini,Auto (exact model not displayed),2026-12-05,v1.0,Cleaning,PM-REV-0007,171,,,Executed in Gemini web UI; no retry recorded.,EXECUTED_IN_CHAT
+Google Gemini,Auto (exact model not displayed),2026-12-05,v1.0,Classification,PM-REV-0007,171,,,Executed in Gemini web UI; no retry recorded.,EXECUTED_IN_CHAT
+Google Gemini,Auto (exact model not displayed),2026-12-05,v1.0,Extraction,PM-REV-0007,171,,,Executed in Gemini web UI; no retry recorded.,EXECUTED_IN_CHAT
+Google Gemini,Auto (exact model not displayed),2026-12-05,v1.0,Cleaning,PM-REV-0009,40,,,Executed in Gemini web UI; no retry recorded.,EXECUTED_IN_CHAT
+Google Gemini,Auto (exact model not displayed),2026-12-05,v1.0,Classification,PM-REV-0009,40,,,Executed in Gemini web UI; no retry recorded.,EXECUTED_IN_CHAT
+Google Gemini,Auto (exact model not displayed),2026-12-05,v1.0,Extraction,PM-REV-0009,40,,,Executed in Gemini web UI; no retry recorded.,EXECUTED_IN_CHAT
+Google Gemini,Auto (exact model not displayed),2026-12-05,v1.0,Cleaning,PM-REV-0010,62,,,Executed in Gemini web UI; no retry recorded.,EXECUTED_IN_CHAT
+Google Gemini,Auto (exact model not displayed),2026-12-05,v1.0,Classification,PM-REV-0010,62,,,Proactively flagged requires_human_review=true due to duffel bag vs. motor defect mismatch.,EXECUTED_IN_CHAT
+Google Gemini,Auto (exact model not displayed),2026-12-05,v1.0,Extraction,PM-REV-0010,62,,,Proactively flagged requires_human_review=true due to duffel bag vs. motor defect mismatch.,EXECUTED_IN_CHAT

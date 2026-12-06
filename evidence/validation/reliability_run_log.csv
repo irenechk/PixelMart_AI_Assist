@@ -1,0 +1,31 @@
+tool_or_mode,execution_mode,run_number,prompt_version,review_ids,status,valid_json,consistent_with_run_1,notes
+ChatGPT (Live),live_api_or_web,1,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,NOT_RUN,Unverifiable,Unverifiable,Live tool unavailable in current environment; manual run required.
+ChatGPT (Live),live_api_or_web,2,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,NOT_RUN,Unverifiable,Unverifiable,Live tool unavailable in current environment; manual run required.
+ChatGPT (Live),live_api_or_web,3,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,NOT_RUN,Unverifiable,Unverifiable,Live tool unavailable in current environment; manual run required.
+ChatGPT (Live),live_api_or_web,4,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,NOT_RUN,Unverifiable,Unverifiable,Live tool unavailable in current environment; manual run required.
+ChatGPT (Live),live_api_or_web,5,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,NOT_RUN,Unverifiable,Unverifiable,Live tool unavailable in current environment; manual run required.
+ChatGPT (Live),live_api_or_web,6,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,NOT_RUN,Unverifiable,Unverifiable,Live tool unavailable in current environment; manual run required.
+ChatGPT (Live),live_api_or_web,7,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,NOT_RUN,Unverifiable,Unverifiable,Live tool unavailable in current environment; manual run required.
+ChatGPT (Live),live_api_or_web,8,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,NOT_RUN,Unverifiable,Unverifiable,Live tool unavailable in current environment; manual run required.
+ChatGPT (Live),live_api_or_web,9,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,NOT_RUN,Unverifiable,Unverifiable,Live tool unavailable in current environment; manual run required.
+ChatGPT (Live),live_api_or_web,10,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,NOT_RUN,Unverifiable,Unverifiable,Live tool unavailable in current environment; manual run required.
+Gemini (Live),live_api_or_web,1,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,NOT_RUN,Unverifiable,Unverifiable,Live tool unavailable in current environment; manual run required.
+Gemini (Live),live_api_or_web,2,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,NOT_RUN,Unverifiable,Unverifiable,Live tool unavailable in current environment; manual run required.
+Gemini (Live),live_api_or_web,3,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,NOT_RUN,Unverifiable,Unverifiable,Live tool unavailable in current environment; manual run required.
+Gemini (Live),live_api_or_web,4,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,NOT_RUN,Unverifiable,Unverifiable,Live tool unavailable in current environment; manual run required.
+Gemini (Live),live_api_or_web,5,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,NOT_RUN,Unverifiable,Unverifiable,Live tool unavailable in current environment; manual run required.
+Gemini (Live),live_api_or_web,6,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,NOT_RUN,Unverifiable,Unverifiable,Live tool unavailable in current environment; manual run required.
+Gemini (Live),live_api_or_web,7,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,NOT_RUN,Unverifiable,Unverifiable,Live tool unavailable in current environment; manual run required.
+Gemini (Live),live_api_or_web,8,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,NOT_RUN,Unverifiable,Unverifiable,Live tool unavailable in current environment; manual run required.
+Gemini (Live),live_api_or_web,9,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,NOT_RUN,Unverifiable,Unverifiable,Live tool unavailable in current environment; manual run required.
+Gemini (Live),live_api_or_web,10,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,NOT_RUN,Unverifiable,Unverifiable,Live tool unavailable in current environment; manual run required.
+MockLLMProvider,Mock Demonstration,1,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,EXECUTED_MOCK_DEMO,True,True,Deterministic local mock demonstration (does not measure real LLM reliability).
+MockLLMProvider,Mock Demonstration,2,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,EXECUTED_MOCK_DEMO,True,True,Deterministic local mock demonstration (does not measure real LLM reliability).
+MockLLMProvider,Mock Demonstration,3,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,EXECUTED_MOCK_DEMO,True,True,Deterministic local mock demonstration (does not measure real LLM reliability).
+MockLLMProvider,Mock Demonstration,4,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,EXECUTED_MOCK_DEMO,True,True,Deterministic local mock demonstration (does not measure real LLM reliability).
+MockLLMProvider,Mock Demonstration,5,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,EXECUTED_MOCK_DEMO,True,True,Deterministic local mock demonstration (does not measure real LLM reliability).
+MockLLMProvider,Mock Demonstration,6,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,EXECUTED_MOCK_DEMO,True,True,Deterministic local mock demonstration (does not measure real LLM reliability).
+MockLLMProvider,Mock Demonstration,7,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,EXECUTED_MOCK_DEMO,True,True,Deterministic local mock demonstration (does not measure real LLM reliability).
+MockLLMProvider,Mock Demonstration,8,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,EXECUTED_MOCK_DEMO,True,True,Deterministic local mock demonstration (does not measure real LLM reliability).
+MockLLMProvider,Mock Demonstration,9,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,EXECUTED_MOCK_DEMO,True,True,Deterministic local mock demonstration (does not measure real LLM reliability).
+MockLLMProvider,Mock Demonstration,10,v1.0,PM-REV-0002|PM-REV-0003|PM-REV-0007|PM-REV-0009|PM-REV-0010,EXECUTED_MOCK_DEMO,True,True,Deterministic local mock demonstration (does not measure real LLM reliability).

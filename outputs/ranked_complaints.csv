@@ -1,0 +1,22 @@
+rank,category,subcategory,is_delivery_complaint,unique_review_count,sale_week_unique_review_count,normal_week_unique_review_count,total_sale_week_reviews,total_normal_week_reviews,sale_week_rate,normal_week_rate,percentage_change,absolute_rate_difference,interpretation,data_scope
+1,Delivery & Logistics,Delivery Partner Behaviour,True,15,9,6,59,61,0.1525,0.0984,54.98,0.0541,Sale-week rate 15.2% vs. normal-week rate 9.8% (+55.0% change; abs diff +0.0541).,synthetic_test_data
+2,Delivery & Logistics,Incorrect Delivery Address,True,15,8,7,59,61,0.1356,0.1148,18.12,0.0208,Sale-week rate 13.6% vs. normal-week rate 11.5% (+18.1% change; abs diff +0.0208).,synthetic_test_data
+3,Delivery & Logistics,Damaged Delivery,True,13,10,3,59,61,0.1695,0.0492,244.51,0.1203,Sale-week rate 17.0% vs. normal-week rate 4.9% (+244.5% change; abs diff +0.1203).,synthetic_test_data
+4,Delivery & Logistics,Delayed Dispatch,True,12,8,4,59,61,0.1356,0.0656,106.71,0.07,Sale-week rate 13.6% vs. normal-week rate 6.6% (+106.7% change; abs diff +0.0700).,synthetic_test_data
+5,Delivery & Logistics,Tracking Not Updated,True,11,9,2,59,61,0.1525,0.0328,364.94,0.1197,Sale-week rate 15.2% vs. normal-week rate 3.3% (+364.9% change; abs diff +0.1197).,synthetic_test_data
+6,Customer Support & Return Experience,Cancellation / Portal Friction,False,9,4,5,59,61,0.0678,0.082,-17.32,-0.0142,Sale-week rate 6.8% vs. normal-week rate 8.2% (-17.3% change; abs diff -0.0142).,synthetic_test_data
+7,Delivery & Logistics,Failed Delivery,True,9,7,2,59,61,0.1186,0.0328,261.59,0.0858,Sale-week rate 11.9% vs. normal-week rate 3.3% (+261.6% change; abs diff +0.0858).,synthetic_test_data
+8,Product Quality & Accuracy,Defective / Non-Functional Item,False,9,3,6,59,61,0.0508,0.0984,-48.37,-0.0476,Sale-week rate 5.1% vs. normal-week rate 9.8% (-48.4% change; abs diff -0.0476).,synthetic_test_data
+9,Customer Support & Return Experience,Unresponsive / Unhelpful Support,False,7,2,5,59,61,0.0339,0.082,-58.66,-0.0481,Sale-week rate 3.4% vs. normal-week rate 8.2% (-58.7% change; abs diff -0.0481).,synthetic_test_data
+10,Delivery & Logistics,Late Delivery,True,7,5,2,59,61,0.0847,0.0328,158.23,0.0519,Sale-week rate 8.5% vs. normal-week rate 3.3% (+158.2% change; abs diff +0.0519).,synthetic_test_data
+11,Delivery & Logistics,Missing Package,True,7,6,1,59,61,0.1017,0.0164,520.12,0.0853,Sale-week rate 10.2% vs. normal-week rate 1.6% (+520.1% change; abs diff +0.0853).,synthetic_test_data
+12,"Payment, Pricing & Refunds",Duplicate Charge / Payment Failure,False,7,0,7,59,61,0.0,0.1148,-100.0,-0.1148,Sale-week rate 0.0% vs. normal-week rate 11.5% (-100.0% change; abs diff -0.1148).,synthetic_test_data
+13,Customer Support & Return Experience,Unfair Return Rejection,False,6,2,4,59,61,0.0339,0.0656,-48.32,-0.0317,Sale-week rate 3.4% vs. normal-week rate 6.6% (-48.3% change; abs diff -0.0317).,synthetic_test_data
+14,"Payment, Pricing & Refunds",Billing / Hidden Charges,False,5,1,4,59,61,0.0169,0.0656,-74.24,-0.0487,Sale-week rate 1.7% vs. normal-week rate 6.6% (-74.2% change; abs diff -0.0487).,synthetic_test_data
+15,Product Quality & Accuracy,Missing Parts / Accessories,False,5,0,5,59,61,0.0,0.082,-100.0,-0.082,Sale-week rate 0.0% vs. normal-week rate 8.2% (-100.0% change; abs diff -0.0820).,synthetic_test_data
+16,Product Quality & Accuracy,Not as Described,False,5,2,3,59,61,0.0339,0.0492,-31.1,-0.0153,Sale-week rate 3.4% vs. normal-week rate 4.9% (-31.1% change; abs diff -0.0153).,synthetic_test_data
+17,"Payment, Pricing & Refunds",Refund Delay / Not Received,False,4,0,4,59,61,0.0,0.0656,-100.0,-0.0656,Sale-week rate 0.0% vs. normal-week rate 6.6% (-100.0% change; abs diff -0.0656).,synthetic_test_data
+18,Product Quality & Accuracy,Counterfeit / Poor Quality,False,4,1,3,59,61,0.0169,0.0492,-65.65,-0.0323,Sale-week rate 1.7% vs. normal-week rate 4.9% (-65.7% change; abs diff -0.0323).,synthetic_test_data
+19,Customer Support & Return Experience,Return / Exchange Pickup Delay,False,3,1,2,59,61,0.0169,0.0328,-48.48,-0.0159,Sale-week rate 1.7% vs. normal-week rate 3.3% (-48.5% change; abs diff -0.0159).,synthetic_test_data
+20,"Payment, Pricing & Refunds",Discount / Sale Price Discrepancy,False,3,1,2,59,61,0.0169,0.0328,-48.48,-0.0159,Sale-week rate 1.7% vs. normal-week rate 3.3% (-48.5% change; abs diff -0.0159).,synthetic_test_data
+21,Product Quality & Accuracy,Wrong Item / Variant Received,False,3,2,1,59,61,0.0339,0.0164,106.71,0.0175,Sale-week rate 3.4% vs. normal-week rate 1.6% (+106.7% change; abs diff +0.0175).,synthetic_test_data

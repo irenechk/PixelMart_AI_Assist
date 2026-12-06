@@ -1,0 +1,64 @@
+flowchart TD
+    %% =========================================================
+    %% PixelMart AI Assistant (Case Study 64, Variant D)
+    %% Four-Stage Workflow with Validation Gates & Human Review
+    %% Symbols:
+    %%   ([...]) = Start / End
+    %%   [...]   = Process
+    %%   {...}   = Decision / Validation Gate
+    %%   [[...]] = Human Review / Approval
+    %% =========================================================
+
+    START(["Start: PixelMart Review Workflow"]) --> INPUT["Input: Synthetic Customer Reviews<br/>Preserve review_id & week_type"]
+    INPUT --> CLEAN
+
+    %% ---------------- STAGE 1 ----------------
+    subgraph S1["Stage 1: Cleaned and Anonymised Reviews"]
+        CLEAN["Clean & Anonymise Text<br/>Mask Names, Phone Numbers, Order IDs"]
+        CLEAN --> GATE1{"Gate 1: Cleaning<br/>Validation Passed?<br/>No PII & Intact ID"}
+        GATE1 -->|"Fail / Suspected PII"| HR1[["Human Review:<br/>Manual PII Redaction"]]
+        HR1 --> GATE1
+    end
+
+    %% ---------------- STAGE 2 ----------------
+    GATE1 -->|"Pass"| LEN
+
+    subgraph S2["Stage 2: Classify and Extract (4 Categories + Subcategories)"]
+        LEN{"Review Length<br/>> 120 Words?<br/>Up to 300 Words"}
+        LEN -->|"No: Short Review"| DIRECT["Direct Classification &<br/>Evidence Extraction"]
+        LEN -->|"Yes: Long Review"| SPLIT["Split at Sentence Boundaries<br/>1-Sentence Overlap + review_id + chunk_id"]
+        SPLIT --> CHUNK_CLF["Classify & Extract<br/>Each Chunk Independently"]
+        CHUNK_CLF --> MERGE["Merge Chunks & Deduplicate<br/>by review_id, Category, Subcategory"]
+
+        DIRECT --> GATE2{"Gate 2: Extraction<br/>Validation Passed?<br/>Schema, Evidence, Not Unclear"}
+        MERGE --> GATE2
+
+        GATE2 -->|"Fail / Other or Unclear"| HR2[["Human QA Review:<br/>Resolve Unclear or Fix Labels"]]
+        HR2 --> GATE2
+    end
+
+    %% ---------------- STAGE 3 ----------------
+    GATE2 -->|"Pass"| EXPORT
+
+    subgraph S3["Stage 3: Verify Counts"]
+        EXPORT["Export Structured Labels<br/>to Spreadsheet"]
+        EXPORT --> RECOUNT["Recount Categories & Sale-Week<br/>Delivery Subcategories via COUNTIF/COUNTIFS"]
+        RECOUNT --> GATE3{"Gate 3: AI Counts ==<br/>Spreadsheet Counts?"}
+        GATE3 -->|"Mismatch / Questionable"| HR3[["Human Review:<br/>Audit Mismatches & Correct Labels"]]
+        HR3 --> RECOUNT
+    end
+
+    %% ---------------- STAGE 4 ----------------
+    GATE3 -->|"Match Verified"| RANK
+
+    subgraph S4["Stage 4: Ranked Complaint Table and Draft Replies"]
+        RANK["Generate Ranked Complaint Table<br/>Overall & Sale-Week Delivery Trends"]
+        RANK --> DRAFT["Draft Customer Replies<br/>Grounded in Verified Details"]
+        DRAFT --> GATE4{"Gate 4: Policy &<br/>Tone Check Passed?"}
+        GATE4 -->|"Fail / Risky Promise"| HR4_FIX[["Human Review:<br/>Revise Policy or Tone Issue"]]
+        HR4_FIX --> GATE4
+        GATE4 -->|"Pass"| HR4[["Human Approval Gate:<br/>Final Sign-Off Before Publish"]]
+    end
+
+    HR4 -->|"Approved"| PUB["Publish Approved Replies &<br/>Deliver Verified Insight Report"]
+    PUB --> END(["End"])

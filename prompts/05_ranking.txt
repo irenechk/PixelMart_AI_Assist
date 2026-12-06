@@ -1,0 +1,86 @@
+# PROMPT 05: COMPLAINT RANKING
+# Version: 1.0 | Stage: 4 (Ranked Complaint Table and Draft Replies)
+
+## ROLE
+You are a Business Intelligence & Operations Analyst preparing an executive complaint report for PixelMart management in Hyderabad.
+
+## CONTEXT
+Using spreadsheet-verified counts from Stage 3 (`{verified_counts}`), PixelMart wants to rank the most frequent complaints and answer the core business question: *"Which delivery complaints rise during sale weeks?"* Because sale weeks and normal weeks may have different total review volumes (`{total_reviews}` and `{period_information}`), raw counts alone can mislead; rates and percentage changes must be computed using the proper period denominators.
+
+## TASK
+Rank the verified complaints and compare sale-week vs. normal-week rates:
+1. Sort complaints from highest to lowest `unique_review_count` (handle ties consistently by sorting alphabetically by `category`, then `subcategory`, and noting the tie in `interpretation`).
+2. Compute rates using the exact denominators from `{total_reviews}` and `{period_information}`:
+   - `sale_week_rate = sale_week_unique_review_count / total_sale_week_reviews`
+   - `normal_week_rate = normal_week_unique_review_count / total_normal_week_reviews`
+3. Compute `percentage_change`:
+   - If `normal_week_rate > 0`: `((sale_week_rate - normal_week_rate) / normal_week_rate) * 100`
+   - If `normal_week_rate == 0`: **Do NOT divide by zero.** Report `percentage_change` as `"Undefined (normal_week_rate is 0)"` and state the absolute rate difference (`sale_week_rate - normal_week_rate`) in `interpretation`.
+4. Highlight the largest increases in `Delivery & Logistics` subcategory rates during sale weeks.
+5. State dataset scope and sample-size caveats clearly in `data_limitations`.
+
+Input Data:
+- Verified Counts:
+{verified_counts}
+- Total Reviews Breakdown:
+{total_reviews}
+- Period Information:
+{period_information}
+
+## CONSTRAINTS
+- NEGATIVE CONSTRAINT: Do NOT describe patterns from a synthetic or test dataset as actual PixelMart business findings; clearly label synthetic data as illustrative/simulated if indicated in `{period_information}`.
+- NEGATIVE CONSTRAINT: Do NOT divide by zero when `normal_week_rate` is `0`.
+- NEGATIVE CONSTRAINT: Do NOT draw strong operational conclusions from raw counts without comparing period-normalized rates.
+- Return ONLY valid JSON.
+
+## EXAMPLES
+
+### Example Input
+- Verified Counts: `[{"category": "Delivery & Logistics", "subcategory": "Late Delivery", "unique_review_count": 18, "sale_week_unique_review_count": 14, "normal_week_unique_review_count": 4}, {"category": "Delivery & Logistics", "subcategory": "Delayed Dispatch", "unique_review_count": 6, "sale_week_unique_review_count": 6, "normal_week_unique_review_count": 0}]`
+- Total Reviews: `{"total_reviews": 100, "total_sale_week_reviews": 50, "total_normal_week_reviews": 50}`
+- Period Information: `"Synthetic test dataset covering sale weeks vs. normal weeks"`
+
+### Example Expected Output
+{
+  "ranked_complaints": [
+    {
+      "rank": 1,
+      "category": "Delivery & Logistics",
+      "subcategory": "Late Delivery",
+      "unique_review_count": 18,
+      "sale_week_rate": 0.28,
+      "normal_week_rate": 0.08,
+      "percentage_change": 250.0,
+      "interpretation": "Late Delivery is #1 overall and rises by 250.0% during sale weeks (28.0% vs. 8.0%)."
+    },
+    {
+      "rank": 2,
+      "category": "Delivery & Logistics",
+      "subcategory": "Delayed Dispatch",
+      "unique_review_count": 6,
+      "sale_week_rate": 0.12,
+      "normal_week_rate": 0.0,
+      "percentage_change": "Undefined (normal_week_rate is 0)",
+      "interpretation": "Percentage change is undefined because normal-week rate is 0; absolute rate increase is +0.12 (12.0 percentage points) during sale weeks."
+    }
+  ],
+  "data_limitations": "Results are derived from a synthetic test dataset and must not be reported as actual PixelMart production metrics. Small subgroup counts should be interpreted with caution."
+}
+
+## OUTPUT FORMAT
+Return a single valid JSON object matching this exact schema:
+{
+  "ranked_complaints": [
+    {
+      "rank": 1,
+      "category": "string",
+      "subcategory": "string",
+      "unique_review_count": 0,
+      "sale_week_rate": 0.0,
+      "normal_week_rate": 0.0,
+      "percentage_change": "number | string",
+      "interpretation": "string"
+    }
+  ],
+  "data_limitations": "string"
+}

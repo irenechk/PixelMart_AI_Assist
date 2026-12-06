@@ -1,0 +1,22 @@
+category,subcategory,gt_unique_reviews,gt_sale_week_unique,gt_normal_week_unique,ai_counts_unique,verified_counts_unique,ai_vs_verified_diff,verified_vs_gt_diff,status
+Customer Support & Return Experience,Cancellation / Portal Friction,9,4,5,9,9,0,0,MATCH
+Customer Support & Return Experience,Return / Exchange Pickup Delay,3,1,2,3,3,0,0,MATCH
+Customer Support & Return Experience,Unfair Return Rejection,6,2,4,6,6,0,0,MATCH
+Customer Support & Return Experience,Unresponsive / Unhelpful Support,7,2,5,7,7,0,0,MATCH
+Delivery & Logistics,Damaged Delivery,13,10,3,13,13,0,0,MATCH
+Delivery & Logistics,Delayed Dispatch,12,8,4,12,12,0,0,MATCH
+Delivery & Logistics,Delivery Partner Behaviour,15,9,6,15,15,0,0,MATCH
+Delivery & Logistics,Failed Delivery,9,7,2,9,9,0,0,MATCH
+Delivery & Logistics,Incorrect Delivery Address,15,8,7,15,15,0,0,MATCH
+Delivery & Logistics,Late Delivery,7,5,2,7,7,0,0,MATCH
+Delivery & Logistics,Missing Package,7,6,1,7,7,0,0,MATCH
+Delivery & Logistics,Tracking Not Updated,11,9,2,11,11,0,0,MATCH
+"Payment, Pricing & Refunds",Billing / Hidden Charges,5,1,4,5,5,0,0,MATCH
+"Payment, Pricing & Refunds",Discount / Sale Price Discrepancy,3,1,2,3,3,0,0,MATCH
+"Payment, Pricing & Refunds",Duplicate Charge / Payment Failure,7,0,7,7,7,0,0,MATCH
+"Payment, Pricing & Refunds",Refund Delay / Not Received,4,0,4,4,4,0,0,MATCH
+Product Quality & Accuracy,Counterfeit / Poor Quality,4,1,3,4,4,0,0,MATCH
+Product Quality & Accuracy,Defective / Non-Functional Item,9,3,6,9,9,0,0,MATCH
+Product Quality & Accuracy,Missing Parts / Accessories,5,0,5,5,5,0,0,MATCH
+Product Quality & Accuracy,Not as Described,5,2,3,5,5,0,0,MATCH
+Product Quality & Accuracy,Wrong Item / Variant Received,3,2,1,3,3,0,0,MATCH

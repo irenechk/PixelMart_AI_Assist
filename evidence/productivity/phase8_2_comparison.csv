@@ -1,0 +1,6 @@
+version,workflow,execution_mode,sample_size,submissions,total_processing_time_sec,avg_time_per_review_sec,time_saved_vs_v1_0_sec,pct_time_saved_vs_v1_0,submission_reduction_vs_v1_0,precision,recall,f1,human_review_cases,json_validation_success_rate,human_verification_time_sec,status
+v1.0,Three separate prompts per review,Live Gemini (Manual Web UI),5,15,1200,240.0,0,0.0%,0.0%,100.0%,100.0%,100.0%,1,100.0% (15/15),Not measured,EXECUTED_BASELINE
+v1.1,One request per review (3 stages),Live Gemini (Manual Web UI),5,5,480,96.0,720,60.0%,66.7%,100.0%,100.0%,100.0%,1,100.0% (5/5),Not measured,EXECUTED_PASS
+v1.2,One request for 5 reviews (3 stages each),Live Gemini (Manual Web UI),5,1,240,48.0,960,80.0%,93.3%,100.0%,100.0%,100.0%,1,100.0% (1/1 batch; 5/5 reviews),Not measured,EXECUTED_PASS
+v1.1_mock,One request per review (3 stages),Mock Demonstration (Local),5,5,N/A (Mock),N/A (Mock),N/A,N/A,N/A,100.0%,100.0%,100.0%,0,100.0% (5/5),N/A,EXECUTED_MOCK_DEMO
+v1.2_mock,One request for 5 reviews (3 stages each),Mock Demonstration (Local),5,1,N/A (Mock),N/A (Mock),N/A,N/A,N/A,100.0%,100.0%,100.0%,0,100.0% (1/1 batch),N/A,EXECUTED_MOCK_DEMO

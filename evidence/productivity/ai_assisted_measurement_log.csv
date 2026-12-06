@@ -1,0 +1,11 @@
+review_id,tool_name,model_name,prompt_version,execution_date,start_time,end_time,cleaning_seconds,classification_seconds,extraction_seconds,elapsed_seconds,predicted_complaints,correctly_identified_complaints,missed_complaints,incorrect_complaints,correction_count,human_review_time_seconds,requires_human_review,notes,execution_status
+PM-REV-0002,Google Gemini,"Auto (Gemini-selected model; exact underlying model not displayed)",v1.0,2026-12-05,,,120,60,180,360,4,4,0,0,,,False,"Nearest-minute stage timings (sum=360s, not continuous wall-clock). Deviations: (1) PII manually pre-masked before Stage 1; (2) Stage 3 metadata placeholder not populated; (3) Used word 'extortion' in Delivery Partner Behaviour extraction and inferred expected_outcome='Order check'.",COMPLETED_WITH_NOTES
+PM-REV-0003,Google Gemini,"Auto (Gemini-selected model; exact underlying model not displayed)",v1.0,2026-12-05,,,60,60,60,180,0,0,0,0,,,False,"Nearest-minute stage timings (sum=180s). Correctly classified NO_COMPLAINT (excluded from complaint instance count).",COMPLETED_WITH_NOTES
+PM-REV-0007,Google Gemini,"Auto (Gemini-selected model; exact underlying model not displayed)",v1.0,2026-12-05,,,120,60,60,240,2,2,0,0,,,False,"Nearest-minute stage timings (sum=240s). Deviation: Stage 3 metadata placeholder not populated as intended.",COMPLETED_WITH_NOTES
+PM-REV-0009,Google Gemini,"Auto (Gemini-selected model; exact underlying model not displayed)",v1.0,2026-12-05,,,60,60,120,240,2,2,0,0,,,False,"Nearest-minute stage timings (sum=240s). Exact 2-complaint match (is_sale_week=False).",COMPLETED_WITH_NOTES
+PM-REV-0010,Google Gemini,"Auto (Gemini-selected model; exact underlying model not displayed)",v1.0,2026-12-05,,,60,60,60,180,2,2,0,0,,,True,"Nearest-minute stage timings (sum=180s). Positive oversight: flagged requires_human_review=true for Nike Gym Duffel Bag vs. motor defect mismatch. Deviation: Stage 3 metadata placeholder not populated.",COMPLETED_WITH_NOTES
+PM-REV-0014,,,v1.0,,,,,,,,,,,,,,,,NOT_RUN
+PM-REV-0021,,,v1.0,,,,,,,,,,,,,,,,NOT_RUN
+PM-REV-0047,,,v1.0,,,,,,,,,,,,,,,,NOT_RUN
+PM-REV-0067,,,v1.0,,,,,,,,,,,,,,,,NOT_RUN
+PM-REV-0097,,,v1.0,,,,,,,,,,,,,,,,NOT_RUN

@@ -1,0 +1,22 @@
+category,subcategory,is_delivery_complaint,complaint_record_count,unique_review_count,sale_week_unique_review_count,normal_week_unique_review_count,count_source
+Delivery & Logistics,Delivery Partner Behaviour,True,15,15,9,6,programmatic_verified
+Delivery & Logistics,Incorrect Delivery Address,True,15,15,8,7,programmatic_verified
+Delivery & Logistics,Damaged Delivery,True,13,13,10,3,programmatic_verified
+Delivery & Logistics,Delayed Dispatch,True,12,12,8,4,programmatic_verified
+Delivery & Logistics,Tracking Not Updated,True,11,11,9,2,programmatic_verified
+Customer Support & Return Experience,Cancellation / Portal Friction,False,9,9,4,5,programmatic_verified
+Delivery & Logistics,Failed Delivery,True,9,9,7,2,programmatic_verified
+Product Quality & Accuracy,Defective / Non-Functional Item,False,9,9,3,6,programmatic_verified
+Customer Support & Return Experience,Unresponsive / Unhelpful Support,False,7,7,2,5,programmatic_verified
+Delivery & Logistics,Late Delivery,True,7,7,5,2,programmatic_verified
+Delivery & Logistics,Missing Package,True,7,7,6,1,programmatic_verified
+"Payment, Pricing & Refunds",Duplicate Charge / Payment Failure,False,7,7,0,7,programmatic_verified
+Customer Support & Return Experience,Unfair Return Rejection,False,6,6,2,4,programmatic_verified
+"Payment, Pricing & Refunds",Billing / Hidden Charges,False,5,5,1,4,programmatic_verified
+Product Quality & Accuracy,Missing Parts / Accessories,False,5,5,0,5,programmatic_verified
+Product Quality & Accuracy,Not as Described,False,5,5,2,3,programmatic_verified
+"Payment, Pricing & Refunds",Refund Delay / Not Received,False,4,4,0,4,programmatic_verified
+Product Quality & Accuracy,Counterfeit / Poor Quality,False,4,4,1,3,programmatic_verified
+Customer Support & Return Experience,Return / Exchange Pickup Delay,False,3,3,1,2,programmatic_verified
+"Payment, Pricing & Refunds",Discount / Sale Price Discrepancy,False,3,3,1,2,programmatic_verified
+Product Quality & Accuracy,Wrong Item / Variant Received,False,3,3,2,1,programmatic_verified

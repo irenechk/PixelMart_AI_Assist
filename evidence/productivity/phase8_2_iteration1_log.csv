@@ -1,0 +1,6 @@
+review_id,tool_name,model_label,prompt_version,start_time,finish_time,processing_time_seconds,predicted_complaint_pairs,correct_complaint_pairs,missed_complaints,incorrect_complaints,requires_human_review,human_verification_time_seconds,execution_deviations,execution_status
+PM-REV-0002,Google Gemini,Auto (Gemini-selected model),v1.1,15:21,15:24,180,4,4,0,0,False,,None,PASS
+PM-REV-0003,Google Gemini,Auto (Gemini-selected model),v1.1,15:24,15:26,120,0,0,0,0,False,,NO_COMPLAINT correctly identified,PASS
+PM-REV-0007,Google Gemini,Auto (Gemini-selected model),v1.1,15:26,15:27,60,2,2,0,0,False,,First pasted message contained only the cleaning section; complete three-stage output was subsequently supplied (not counted as a Gemini failure or extra submission).,PASS
+PM-REV-0009,Google Gemini,Auto (Gemini-selected model),v1.1,15:27,15:28,60,2,2,0,0,False,,None,PASS
+PM-REV-0010,Google Gemini,Auto (Gemini-selected model),v1.1,15:28,15:29,60,2,2,0,0,True,,Human-review flag correctly raised for product/defect mismatch.,PASS

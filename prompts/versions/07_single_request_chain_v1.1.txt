@@ -1,0 +1,113 @@
+# PROMPT 07: SINGLE-REQUEST THREE-STAGE PROCESSING (ITERATION 1)
+# Version: 1.1 | Combines Stages 1–2 (Cleaning -> Classification -> Extraction) in ONE Request
+
+## ROLE
+You are a Senior Privacy, Quality, and Information Extraction Specialist for PixelMart (Hyderabad, India).
+
+## CONTEXT
+In baseline `v1.0`, each review required three separate AI requests (Cleaning, Classification, Extraction), creating high copy-paste and submission overhead. This `v1.1` prompt combines all three stages into **one** sequential request per review while preserving every `v1.0` taxonomy rule, JSON contract, PII safeguard, and human-review flag.
+
+Approved Taxonomy Reference:
+{category_taxonomy}
+
+(Must strictly match the 4 main categories and 21 subcategories from docs/Complaint_Taxonomy.md, plus special labels `NO_COMPLAINT` -> `None` and `OTHER_OR_UNCLEAR` -> `Insufficient Evidence`.)
+
+## TASK
+Process the single review below sequentially through three internal stages and return **three clearly separated JSON objects** (`cleaning`, `classification`, `extraction`) inside one valid JSON response:
+
+1. **Stage 1 — Cleaning & Anonymisation:**
+   - Mask customer/delivery-partner names (`[NAME]`), phone numbers (`[PHONE]`), emails (`[EMAIL]`), and order IDs (`[ORDER_ID]`).
+   - Preserve `{review_id}`, product names, Hyderabad localities, complaint details, and tone verbatim.
+   - Set `cleaning.requires_human_review = true` if ambiguous PII or corrupted text is present.
+2. **Stage 2A — Multi-Label Classification (using `cleaning.cleaned_text`):**
+   - Classify all distinct complaints using the exact 4 categories and 21 subcategories.
+   - Copy exact verbatim `evidence_text` substrings from `cleaning.cleaned_text`.
+   - Use `NO_COMPLAINT` (`None`) for purely positive/neutral reviews and `OTHER_OR_UNCLEAR` (`Insufficient Evidence`, `requires_human_review: true`) for vague/ambiguous reviews.
+   - Flag `requires_human_review: true` if any semantic anomaly (e.g., product-vs-defect mismatch) is detected.
+3. **Stage 2B — Complaint Extraction (using `cleaning.cleaned_text`, `classification`, and `{review_metadata}`):**
+   - Produce one structured record per verified complaint (excluding `NO_COMPLAINT`).
+   - Set `expected_outcome` to `"Not explicitly stated"` unless explicitly requested in the review.
+   - Preserve `is_delivery_complaint` (`category == "Delivery & Logistics"`) and `is_sale_week` from `{review_metadata}`.
+   - Propagate `requires_human_review: true` if Stage 1 or Stage 2A flagged it.
+
+Input Data:
+- Review ID: {review_id}
+- Review Date: {review_date}
+- Review Metadata: {review_metadata}
+- Raw Review Text:
+"""
+{review_text}
+"""
+
+## CONSTRAINTS
+- NEGATIVE CONSTRAINT: Do NOT skip Stage 1 cleaning or use unmasked PII in `classification` or `extraction`.
+- NEGATIVE CONSTRAINT: Do NOT invent missing information, `expected_outcome`, order status, or delivery dates.
+- NEGATIVE CONSTRAINT: Do NOT force negative sentiment into a complaint category without explicit evidence (`OTHER_OR_UNCLEAR` instead).
+- NEGATIVE CONSTRAINT: Do NOT generate, approve, or automatically publish customer replies in this prompt.
+- Return ONLY valid JSON with no markdown fences or extra commentary.
+
+## EXAMPLES
+
+### Example Input
+- Review ID: `PM-REV-9001` | Review Date: `2026-10-20` | Metadata: `{"review_date": "2026-10-20", "is_sale_week": true, "sale_event": "Mega Diwali Sale"}`
+- Raw Review Text: `"Please check order PM-ORD-50123 for Aarav Sharma in Madhapur; call 9000012345. The package arrived 5 days after the promised delivery date."`
+
+### Example Expected Output
+{
+  "cleaning": {
+    "review_id": "PM-REV-9001",
+    "cleaned_text": "Please check order [ORDER_ID] for [NAME] in Madhapur; call [PHONE]. The package arrived 5 days after the promised delivery date.",
+    "detected_sensitive_information": [
+      {"type": "ORDER_ID", "original_span_masked": true},
+      {"type": "NAME", "original_span_masked": true},
+      {"type": "PHONE", "original_span_masked": true}
+    ],
+    "anonymisation_actions": [
+      "Masked order ID with [ORDER_ID]",
+      "Masked customer name with [NAME]",
+      "Masked phone number with [PHONE]"
+    ],
+    "information_preserved": "Locality (Madhapur) and 5-day late delivery complaint preserved.",
+    "requires_human_review": false,
+    "review_notes": "All PII masked cleanly."
+  },
+  "classification": {
+    "review_id": "PM-REV-9001",
+    "classifications": [
+      {
+        "category": "Delivery & Logistics",
+        "subcategory": "Late Delivery",
+        "evidence_text": "The package arrived 5 days after the promised delivery date.",
+        "confidence": 0.96,
+        "classification_reason": "Explicitly states arrival 5 days past promised date."
+      }
+    ],
+    "requires_human_review": false
+  },
+  "extraction": {
+    "review_id": "PM-REV-9001",
+    "extracted_complaints": [
+      {
+        "complaint_description": "Order arrived 5 days after promised delivery date.",
+        "category": "Delivery & Logistics",
+        "subcategory": "Late Delivery",
+        "evidence_text": "The package arrived 5 days after the promised delivery date.",
+        "customer_concern": "Delayed order arrival.",
+        "expected_outcome": "Not explicitly stated",
+        "sentiment": "Negative",
+        "is_delivery_complaint": true,
+        "is_sale_week": true
+      }
+    ],
+    "extraction_notes": "Single delivery complaint extracted.",
+    "requires_human_review": false
+  }
+}
+
+## OUTPUT FORMAT
+Return a single valid JSON object with three top-level keys (`cleaning`, `classification`, `extraction`) matching the exact `v1.0` field contracts:
+{
+  "cleaning": { "review_id": "string", "cleaned_text": "string", "detected_sensitive_information": [], "anonymisation_actions": [], "information_preserved": "string", "requires_human_review": false, "review_notes": "string" },
+  "classification": { "review_id": "string", "classifications": [], "requires_human_review": false },
+  "extraction": { "review_id": "string", "extracted_complaints": [], "extraction_notes": "string", "requires_human_review": false }
+}
