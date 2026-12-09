@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" font-family="Helvetica, Arial, sans-serif">
+<rect width="1600" height="1120" fill="#FFFFFF"/>
+<text x="800.0" y="42" text-anchor="middle" font-size="22" font-weight="bold" fill="#0F172A">PixelMart AI Customer Review Insight and Reply Workflow</text>
+<text x="800.0" y="68" text-anchor="middle" font-size="13" fill="#475569">Case Study No. 64 — Variant D | 4-Stage Human-in-the-Loop Architecture</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker></defs>
+<rect x="40" y="200" width="340" height="560" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+<rect x="40" y="200" width="340" height="32" rx="8" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="210.0" y="221" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E293B">Stage 1: Review Cleaning &amp; PII Masking</text>
+<rect x="410" y="200" width="420" height="760" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+<rect x="410" y="200" width="420" height="32" rx="8" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="620.0" y="221" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E293B">Stage 2: Long-Review Chunking &amp; Classification</text>
+<rect x="860" y="200" width="340" height="560" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+<rect x="860" y="200" width="340" height="32" rx="8" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="1030.0" y="221" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E293B">Stage 3: Extraction &amp; Verified Reporting</text>
+<rect x="1230" y="200" width="330" height="760" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+<rect x="1230" y="200" width="330" height="32" rx="8" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="1395.0" y="221" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E293B">Stage 4: Reply Drafting &amp; Human Approval</text>
+<rect x="40" y="810" width="340" height="250" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="56" y="834" font-size="13" font-weight="bold" fill="#1E293B">Legend</text>
+<ellipse cx="125" cy="871" rx="65" ry="19" fill="#0F766E" stroke="#115E59" stroke-width="2"/>
+<text x="125" y="875" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFF">Start / End</text>
+<rect x="215" y="852" width="145" height="38" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="287" y="875" text-anchor="middle" font-size="11" fill="#1E3A8A">AI / Python Process</text>
+<polygon points="125,909 190,937 125,965 60,937" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+<text x="125" y="941" text-anchor="middle" font-size="10" font-weight="bold" fill="#78350F">Validation Gate</text>
+<rect x="215" y="916" width="145" height="42" fill="#FFF1F2" stroke="#E11D48" stroke-width="2"/>
+<line x1="225" y1="916" x2="225" y2="958" stroke="#E11D48" stroke-width="1.5"/>
+<line x1="350" y1="916" x2="350" y2="958" stroke="#E11D48" stroke-width="1.5"/>
+<text x="287" y="941" text-anchor="middle" font-size="11" font-weight="bold" fill="#881337">Human Review</text>
+<text x="60" y="1002" font-size="11" fill="#334155">Every reply requires explicit human</text>
+<text x="60" y="1018" font-size="11" fill="#334155">review &amp; approval (No auto-publish).</text>
+<polyline points="245,135.0 280,135.0" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="380.0,165 380.0,182 210.0,182 210.0,255" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="210.0,325 210.0,385" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="210.0,495 210.0,565" fill="none" stroke="#BE123C" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="174.0" y="513.0" width="72" height="15" rx="3" fill="#FFFFFF" opacity="0.9"/>
+<text x="210.0" y="524.0" text-anchor="middle" font-size="10" font-weight="bold" fill="#BE123C">NO</text>
+<polyline points="85,600.0 58,600.0 58,290.0 85,290.0" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="22.0" y="428.0" width="72" height="15" rx="3" fill="#FFFFFF" opacity="0.9"/>
+<text x="58.0" y="439.0" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">Re-run</text>
+<polyline points="295,440.0 395,440.0 395,295.0 535,295.0" fill="none" stroke="#15803D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="359.0" y="350.5" width="72" height="15" rx="3" fill="#FFFFFF" opacity="0.9"/>
+<text x="395.0" y="361.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#15803D">YES</text>
+<polyline points="535,295.0 515.0,295.0 515.0,390" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="479.0" y="331.5" width="72" height="15" rx="3" fill="#FFFFFF" opacity="0.9"/>
+<text x="515.0" y="342.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">NO (&lt;=120w)</text>
+<polyline points="705,295.0 722.5,295.0 722.5,390" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="686.5" y="331.5" width="72" height="15" rx="3" fill="#FFFFFF" opacity="0.9"/>
+<text x="722.5" y="342.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">YES (&gt;120w)</text>
+<polyline points="515.0,455 515.0,612.5 520,612.5" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="722.5,455 722.5,485" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="722.5,545 722.5,612.5 730,612.5" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="625.0,645 625.0,680" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="625.0,795 625.0,845" fill="none" stroke="#BE123C" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="589.0" y="803.0" width="72" height="15" rx="3" fill="#FFFFFF" opacity="0.9"/>
+<text x="625.0" y="814.0" text-anchor="middle" font-size="10" font-weight="bold" fill="#BE123C">NO</text>
+<polyline points="500,877.5 445,877.5 445,737.5 530,737.5" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="409.0" y="790.5" width="72" height="15" rx="3" fill="#FFFFFF" opacity="0.9"/>
+<text x="445.0" y="801.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">Verified</text>
+<polyline points="720,737.5 845,737.5 845,290.0 905,290.0" fill="none" stroke="#15803D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="809.0" y="496.75" width="72" height="15" rx="3" fill="#FFFFFF" opacity="0.9"/>
+<text x="845.0" y="507.75" text-anchor="middle" font-size="10" font-weight="bold" fill="#15803D">YES</text>
+<polyline points="1030.0,325 1030.0,360" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1030.0,425 1030.0,465" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1030.0,580 1030.0,635" fill="none" stroke="#BE123C" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="994.0" y="590.5" width="72" height="15" rx="3" fill="#FFFFFF" opacity="0.9"/>
+<text x="1030.0" y="601.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#BE123C">NO</text>
+<polyline points="905,667.5 880,667.5 880,392.5 905,392.5" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="844.0" y="513.0" width="72" height="15" rx="3" fill="#FFFFFF" opacity="0.9"/>
+<text x="880.0" y="524.0" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">Fixed</text>
+<polyline points="1125,522.5 1215,522.5 1215,285.0 1270,285.0" fill="none" stroke="#15803D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1179.0" y="386.75" width="72" height="15" rx="3" fill="#FFFFFF" opacity="0.9"/>
+<text x="1215.0" y="397.75" text-anchor="middle" font-size="10" font-weight="bold" fill="#15803D">YES</text>
+<polyline points="1395.0,315 1395.0,345" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1395.0,410 1395.0,445" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1395.0,555 1395.0,605" fill="none" stroke="#BE123C" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1359.0" y="563.0" width="72" height="15" rx="3" fill="#FFFFFF" opacity="0.9"/>
+<text x="1395.0" y="574.0" text-anchor="middle" font-size="10" font-weight="bold" fill="#BE123C">NO</text>
+<polyline points="1395.0,670 1395.0,710" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1490,500.0 1540,500.0 1540,745.0 1520,745.0" fill="none" stroke="#15803D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1504.0" y="605.5" width="72" height="15" rx="3" fill="#FFFFFF" opacity="0.9"/>
+<text x="1540.0" y="616.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#15803D">YES</text>
+<polyline points="1395.0,780 1395.0,825" fill="none" stroke="#15803D" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1359.0" y="785.5" width="72" height="15" rx="3" fill="#FFFFFF" opacity="0.9"/>
+<text x="1395.0" y="796.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#15803D">Approved</text>
+<polyline points="1395.0,890 1395.0,1005" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<ellipse cx="150.0" cy="135.0" rx="95.0" ry="30.0" fill="#0F766E" stroke="#115E59" stroke-width="2"/>
+<text x="150.0" y="132.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">Start: PixelMart</text>
+<text x="150.0" y="146.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">Review Workflow</text>
+<rect x="280" y="105" width="200" height="60" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="380.0" y="132.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#1E3A8A">Input: Raw Customer</text>
+<text x="380.0" y="146.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#1E3A8A">Reviews (CSV)</text>
+<rect x="85" y="255" width="250" height="70" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="210.0" y="287.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#1E3A8A">Prompt 01: Clean Text,</text>
+<text x="210.0" y="301.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#1E3A8A">Mask PII &amp; Detect Lang</text>
+<polygon points="210.0,385 295,440.0 210.0,495 125,440.0" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+<text x="210.0" y="430.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350F">Gate 1:</text>
+<text x="210.0" y="444.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350F">Valid JSON &amp;</text>
+<text x="210.0" y="458.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350F">PII Masked?</text>
+<rect x="85" y="565" width="250" height="70" fill="#FFF1F2" stroke="#E11D48" stroke-width="2"/>
+<line x1="95" y1="565" x2="95" y2="635" stroke="#E11D48" stroke-width="1.5"/>
+<line x1="325" y1="565" x2="325" y2="635" stroke="#E11D48" stroke-width="1.5"/>
+<text x="210.0" y="597.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#881337">Human Review:</text>
+<text x="210.0" y="611.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#881337">Fix or Quarantine</text>
+<polygon points="620.0,245 705,295.0 620.0,345 535,295.0" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+<text x="620.0" y="292.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350F">Length &gt;</text>
+<text x="620.0" y="306.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350F">120 Words?</text>
+<rect x="430" y="390" width="170" height="65" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="515.0" y="419.5" text-anchor="middle" font-size="11" font-weight="normal" fill="#1E3A8A">Prompt 02: Classify</text>
+<text x="515.0" y="433.5" text-anchor="middle" font-size="11" font-weight="normal" fill="#1E3A8A">Full Review</text>
+<rect x="635" y="390" width="175" height="65" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="722.5" y="419.5" text-anchor="middle" font-size="11" font-weight="normal" fill="#1E3A8A">Split Sentence-Safe</text>
+<text x="722.5" y="433.5" text-anchor="middle" font-size="11" font-weight="normal" fill="#1E3A8A">Chunks (50-110w)</text>
+<rect x="635" y="485" width="175" height="60" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="722.5" y="512.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#1E3A8A">Prompt 02: Classify</text>
+<text x="722.5" y="526.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#1E3A8A">Each Chunk</text>
+<rect x="520" y="580" width="210" height="65" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="625.0" y="609.5" text-anchor="middle" font-size="11" font-weight="normal" fill="#1E3A8A">Merge &amp; Deduplicate</text>
+<text x="625.0" y="623.5" text-anchor="middle" font-size="11" font-weight="normal" fill="#1E3A8A">(review_id, cat, subcat)</text>
+<polygon points="625.0,680 720,737.5 625.0,795 530,737.5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+<text x="625.0" y="727.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350F">Gate 2:</text>
+<text x="625.0" y="741.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350F">Valid Taxonomy &amp;</text>
+<text x="625.0" y="755.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350F">No Chunk Loss?</text>
+<rect x="500" y="845" width="250" height="65" fill="#FFF1F2" stroke="#E11D48" stroke-width="2"/>
+<line x1="510" y1="845" x2="510" y2="910" stroke="#E11D48" stroke-width="1.5"/>
+<line x1="740" y1="845" x2="740" y2="910" stroke="#E11D48" stroke-width="1.5"/>
+<text x="625.0" y="874.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#881337">Human Review:</text>
+<text x="625.0" y="888.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#881337">Re-classify / Verify</text>
+<rect x="905" y="255" width="250" height="70" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="1030.0" y="287.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#1E3A8A">Prompt 03 + Export:</text>
+<text x="1030.0" y="301.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#1E3A8A">Excel &amp; Sale-Week CSV</text>
+<rect x="905" y="360" width="250" height="65" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="1030.0" y="389.5" text-anchor="middle" font-size="11" font-weight="normal" fill="#1E3A8A">Python Cross-Check:</text>
+<text x="1030.0" y="403.5" text-anchor="middle" font-size="11" font-weight="normal" fill="#1E3A8A">Independent Recount</text>
+<polygon points="1030.0,465 1125,522.5 1030.0,580 935,522.5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+<text x="1030.0" y="512.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350F">Gate 3:</text>
+<text x="1030.0" y="526.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350F">Counts &amp; Formulas</text>
+<text x="1030.0" y="540.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350F">Match 100%?</text>
+<rect x="905" y="635" width="250" height="65" fill="#FFF1F2" stroke="#E11D48" stroke-width="2"/>
+<line x1="915" y1="635" x2="915" y2="700" stroke="#E11D48" stroke-width="1.5"/>
+<line x1="1145" y1="635" x2="1145" y2="700" stroke="#E11D48" stroke-width="1.5"/>
+<text x="1030.0" y="664.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#881337">Human Review:</text>
+<text x="1030.0" y="678.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#881337">Reconcile Discrepancy</text>
+<rect x="1270" y="255" width="250" height="60" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="1395.0" y="282.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#1E3A8A">Rank Top Complaints</text>
+<text x="1395.0" y="296.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#1E3A8A">&amp; Impact</text>
+<rect x="1270" y="345" width="250" height="65" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="1395.0" y="374.5" text-anchor="middle" font-size="11" font-weight="normal" fill="#1E3A8A">Prompt 06: Draft Reply</text>
+<text x="1395.0" y="388.5" text-anchor="middle" font-size="11" font-weight="normal" fill="#1E3A8A">(No Auto-Publish)</text>
+<polygon points="1395.0,445 1490,500.0 1395.0,555 1300,500.0" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+<text x="1395.0" y="490.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350F">Gate 4:</text>
+<text x="1395.0" y="504.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350F">Grounded &amp;</text>
+<text x="1395.0" y="518.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350F">Policy-Safe?</text>
+<rect x="1270" y="605" width="250" height="65" fill="#FFF1F2" stroke="#E11D48" stroke-width="2"/>
+<line x1="1280" y1="605" x2="1280" y2="670" stroke="#E11D48" stroke-width="1.5"/>
+<line x1="1510" y1="605" x2="1510" y2="670" stroke="#E11D48" stroke-width="1.5"/>
+<text x="1395.0" y="634.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#881337">Human Review:</text>
+<text x="1395.0" y="648.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#881337">Edit or Reject Draft</text>
+<rect x="1270" y="710" width="250" height="70" fill="#FFF1F2" stroke="#E11D48" stroke-width="2"/>
+<line x1="1280" y1="710" x2="1280" y2="780" stroke="#E11D48" stroke-width="1.5"/>
+<line x1="1510" y1="710" x2="1510" y2="780" stroke="#E11D48" stroke-width="1.5"/>
+<text x="1395.0" y="742.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#881337">Human Approval Gate:</text>
+<text x="1395.0" y="756.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#881337">Review &amp; Approve Reply</text>
+<rect x="1270" y="825" width="250" height="65" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="1395.0" y="854.5" text-anchor="middle" font-size="11" font-weight="normal" fill="#1E3A8A">Approved Replies Ready</text>
+<text x="1395.0" y="868.5" text-anchor="middle" font-size="11" font-weight="normal" fill="#1E3A8A">(Never Auto-Published)</text>
+<ellipse cx="1395.0" cy="1037.5" rx="90.0" ry="32.5" fill="#0F766E" stroke="#115E59" stroke-width="2"/>
+<text x="1395.0" y="1034.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">End: Verified Insights</text>
+<text x="1395.0" y="1048.5" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">&amp; Approved Drafts</text>
+</svg>

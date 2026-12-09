@@ -2,7 +2,7 @@
 
 **Project:** PixelMart — Customer Review Insight and Reply Assistant (Case Study No. 64, Variant D)  
 **Prompt Library Version:** `v1.0` (`prompts/01_cleaning.txt` through `prompts/06_reply.txt`)  
-**Test Dataset:** [data/tool_comparison_test.csv](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/data/tool_comparison_test.csv) (36 synthetic reviews)
+**Test Dataset:** [data/tool_comparison_test.csv](../data/tool_comparison_test.csv) (36 synthetic reviews)
 
 > [!IMPORTANT]
 > **Execution Status — PARTIALLY EXECUTED (5/36 Reviews for Both Tools):**  
@@ -11,7 +11,7 @@
 
 ## 1. Test Sample Selection & Methodology
 
-A reproducible 36-review stratified sample was selected from `data/synthetic_reviews.csv` using `SEED = 42` in [select_test_sample.py](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/evidence/tool-comparison/select_test_sample.py):
+A reproducible 36-review stratified sample was selected from `data/synthetic_reviews.csv` using `SEED = 42` in [select_test_sample.py](../evidence/tool-comparison/select_test_sample.py):
 
 | Sample Dimension | Count | Notes |
 | :--- | :---: | :--- |
@@ -45,7 +45,7 @@ The 10 long reviews (up to 231 words) in `data/tool_comparison_test.csv` are des
 
 ## 3. Speed, Cost & Access Comparison (Official Documentation)
 
-Because live runs are pending, observed response times are currently `NOT_RUN` in [timing_and_runs_log.csv](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/evidence/tool-comparison/timing_and_runs_log.csv). Based on official documentation ([official_docs_references.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/evidence/tool-comparison/official_docs_references.md)):
+Because live runs are pending, observed response times are currently `NOT_RUN` in [timing_and_runs_log.csv](../evidence/tool-comparison/timing_and_runs_log.csv). Based on official documentation ([official_docs_references.md](../evidence/tool-comparison/official_docs_references.md)):
 
 | Dimension | ChatGPT / OpenAI | Google Gemini |
 | :--- | :--- | :--- |
@@ -68,7 +68,7 @@ Because live runs are pending, observed response times are currently `NOT_RUN` i
 
 ## 5. Python Integration Comparison
 
-Both providers are already abstracted behind `LLMProvider` in [src/llm_provider.py](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/src/llm_provider.py):
+Both providers are already abstracted behind `LLMProvider` in [src/llm_provider.py](../src/llm_provider.py):
 - **OpenAI (`openai` SDK / REST):** Mature Pydantic `Structured Outputs` (`beta.chat.completions.parse` with `response_format`), clear Bearer token auth (`OPENAI_API_KEY`), strong JSON schema adherence.
 - **Google Gemini (`google-genai` SDK / REST):** Native JSON schema enforcement via `config={'response_mime_type': 'application/json', 'response_schema': ...}`, simple `GEMINI_API_KEY` env var auth, and a $0 Free Tier for student prototyping (with stricter RPM/RPD limits and training-data caveats).
 
@@ -94,4 +94,4 @@ Both ChatGPT (`GPT-6`) and Google Gemini (`Auto`) scored **5/5 (`100%`)** on Bat
 - **For zero-cost Python API prototyping on synthetic data:** **Google Gemini API (Free Tier)** is more accessible because it offers a $0 API tier without a billing account (acceptable here *only* because all PixelMart inputs are synthetic).
 - **For privacy-by-default API handling:** **OpenAI API** (and **Paid-Tier Gemini API**) both exclude submitted data from model training by default.
 
-Once the 36-review test in [manual_test_procedure.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/evidence/tool-comparison/manual_test_procedure.md) is executed, `reports/Tool_Comparison_Scores.csv` and this report should be updated with the measured accuracy and latency results.
+Once the 36-review test in [manual_test_procedure.md](../evidence/tool-comparison/manual_test_procedure.md) is executed, `reports/Tool_Comparison_Scores.csv` and this report should be updated with the measured accuracy and latency results.

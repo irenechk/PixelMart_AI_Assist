@@ -1,7 +1,7 @@
 # Phase 8.2 Iteration 2 Review (`v1.2` — Multi-Review Batch Processing)
 
-**Prompt:** [prompts/versions/08_multi_review_batch_v1.2.txt](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/prompts/versions/08_multi_review_batch_v1.2.txt)  
-**Log:** [evidence/productivity/phase8_2_iteration2_log.csv](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/evidence/productivity/phase8_2_iteration2_log.csv)
+**Prompt:** [prompts/versions/08_multi_review_batch_v1.2.txt](../prompts/versions/08_multi_review_batch_v1.2.txt)  
+**Log:** [evidence/productivity/phase8_2_iteration2_log.csv](../evidence/productivity/phase8_2_iteration2_log.csv)
 
 ## 1. Live Gemini Execution Results (`BATCH-5-01`, `v1.2`)
 - **Model:** Gemini `Auto` *(exact underlying model not displayed)*

@@ -24,5 +24,5 @@
 
 ## 2. Limitations & Pending Manual Actions
 
-- **Pending Live-Model Runs:** 31 of 36 test reviews and 10-run live reliability tests for ChatGPT and Gemini remain `NOT_RUN`. Execute using [manual_test_procedure.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/evidence/tool-comparison/manual_test_procedure.md) when live sessions or API keys are available.
+- **Pending Live-Model Runs:** 31 of 36 test reviews and 10-run live reliability tests for ChatGPT and Gemini remain `NOT_RUN`. Execute using [manual_test_procedure.md](../evidence/tool-comparison/manual_test_procedure.md) when live sessions or API keys are available.
 - **Latency Measurement:** Wall-clock execution time (`execution_time_sec`) was not measured during Batch 01 manual runs and remains blank.

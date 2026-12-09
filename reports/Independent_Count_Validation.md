@@ -1,8 +1,8 @@
 # Validation A — Independent Spreadsheet & Programmatic Count Reconciliation
 
 **Scope:** Complete **120 unique reviews** (`data/synthetic_reviews.csv` and `data/ground_truth.csv`)  
-**Evidence Table:** [evidence/validation/count_reconciliation.csv](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/evidence/validation/count_reconciliation.csv)  
-**Workbook Sheet:** `Verified_Counts` & `Independent_Count_Validation` in [outputs/PixelMart_Analysis.xlsx](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/outputs/PixelMart_Analysis.xlsx)
+**Evidence Table:** [evidence/validation/count_reconciliation.csv](../evidence/validation/count_reconciliation.csv)  
+**Workbook Sheet:** `Verified_Counts` & `Independent_Count_Validation` in [outputs/PixelMart_Analysis.xlsx](../outputs/PixelMart_Analysis.xlsx)
 
 ---
 
@@ -19,4 +19,4 @@
 
 ## 2. Excel Formula Recalculation Note
 
-`src/spreadsheet_generator.py` uses `openpyxl` to write transparent Excel `COUNTIFS` and `COUNTIF` formulas into `Verified_Counts` and `Ranked_Complaints`. Because `openpyxl` does not evaluate formula values on save, open [outputs/PixelMart_Analysis.xlsx](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/outputs/PixelMart_Analysis.xlsx) in Microsoft Excel or LibreOffice Calc to recalculate and visually inspect the formula cells.
+`src/spreadsheet_generator.py` uses `openpyxl` to write transparent Excel `COUNTIFS` and `COUNTIF` formulas into `Verified_Counts` and `Ranked_Complaints`. Because `openpyxl` does not evaluate formula values on save, open [outputs/PixelMart_Analysis.xlsx](../outputs/PixelMart_Analysis.xlsx) in Microsoft Excel or LibreOffice Calc to recalculate and visually inspect the formula cells.

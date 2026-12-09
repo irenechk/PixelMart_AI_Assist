@@ -7,12 +7,12 @@
 ---
 
 ## 1. Files Created
-- [evidence/productivity/productivity_test_sample.csv](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/evidence/productivity/productivity_test_sample.csv) — Fixed 10-review sample verified against `data/ground_truth.csv`.
-- [evidence/productivity/manual_baseline_log.csv](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/evidence/productivity/manual_baseline_log.csv) — Blank stopwatch & scoring log for manual baseline.
-- [evidence/productivity/ai_assisted_measurement_log.csv](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/evidence/productivity/ai_assisted_measurement_log.csv) — Blank stopwatch, verification-time & scoring log for live AI (`execution_status=NOT_RUN`).
-- [reports/Productivity_Measurement_Protocol.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/reports/Productivity_Measurement_Protocol.md) — Complete before-and-after experiment protocol and quality formulas.
-- [reports/Productivity_Comparison_Template.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/reports/Productivity_Comparison_Template.md) — Blank comparison table with negative-savings disclosure rule.
-- [reports/Phase_8_1_Completion_Review.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/reports/Phase_8_1_Completion_Review.md) — This completion review.
+- [evidence/productivity/productivity_test_sample.csv](../evidence/productivity/productivity_test_sample.csv) — Fixed 10-review sample verified against `data/ground_truth.csv`.
+- [evidence/productivity/manual_baseline_log.csv](../evidence/productivity/manual_baseline_log.csv) — Blank stopwatch & scoring log for manual baseline.
+- [evidence/productivity/ai_assisted_measurement_log.csv](../evidence/productivity/ai_assisted_measurement_log.csv) — Blank stopwatch, verification-time & scoring log for live AI (`execution_status=NOT_RUN`).
+- [reports/Productivity_Measurement_Protocol.md](Productivity_Measurement_Protocol.md) — Complete before-and-after experiment protocol and quality formulas.
+- [reports/Productivity_Comparison_Template.md](Productivity_Comparison_Template.md) — Blank comparison table with negative-savings disclosure rule.
+- [reports/Phase_8_1_Completion_Review.md](Phase_8_1_Completion_Review.md) — This completion review.
 
 ## 2. Sample IDs & Coverage (`10` Reviews from `data/tool_comparison_test.csv`)
 - **IDs:** `PM-REV-0002`, `PM-REV-0003`, `PM-REV-0007`, `PM-REV-0009`, `PM-REV-0010`, `PM-REV-0014`, `PM-REV-0021`, `PM-REV-0047`, `PM-REV-0067`, `PM-REV-0097`.

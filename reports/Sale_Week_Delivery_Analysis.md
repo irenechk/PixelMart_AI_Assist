@@ -2,7 +2,7 @@
 
 **Business Question:** *"Which delivery complaints rise during sale weeks?"*  
 **Dataset:** Complete 120-review synthetic dataset (`59` sale-week reviews, `61` normal-week reviews)  
-**Data Table:** [outputs/Sale_Week_Delivery_Analysis.csv](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/outputs/Sale_Week_Delivery_Analysis.csv)
+**Data Table:** [outputs/Sale_Week_Delivery_Analysis.csv](../outputs/Sale_Week_Delivery_Analysis.csv)
 
 > [!IMPORTANT]
 > **Synthetic Data Disclosure:** All figures below are computed from the **synthetic 120-review dataset** created for this college case study. They do **not** represent actual PixelMart business records.

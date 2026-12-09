@@ -13,13 +13,13 @@
 - `diagrams/`
 
 ### Files Created
-1. [docs/Problem_Canvas.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/docs/Problem_Canvas.md) — Complete PixelMart Problem Canvas (Users, Inputs, Outputs, Pain Points, Proposed Success Measures vs. Unmeasured Status, Risks).
-2. [docs/Complaint_Taxonomy.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/docs/Complaint_Taxonomy.md) — 4-category taxonomy with 8 delivery subcategories, boundary examples, multi-label rules, and `Other / Unclear` triage rule.
-3. [docs/Workflow_Design.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/docs/Workflow_Design.md) — Detailed 4-stage workflow specification with Purpose, Input, Processing, Output, Validation Checks, Possible Errors, and Human-Review Requirements.
-4. [docs/Long_Review_Processing.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/docs/Long_Review_Processing.md) — 10-point prompt-chain architecture for long reviews (up to 300 words), I/O contracts, deduplication rules, and illustrative synthetic example.
-5. [docs/Design_Decisions.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/docs/Design_Decisions.md) — Justifications for all key architectural choices and clear separation between Phase 1 design and future implementation.
-6. [diagrams/PixelMart_Workflow.mmd](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/diagrams/PixelMart_Workflow.mmd) — Mermaid flowchart covering all 4 stages, validation gates, failure loops, and human approval checkpoints.
-7. [Design_Review.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/Design_Review.md) — This Phase 1 completion and self-audit report.
+1. [docs/Problem_Canvas.md](docs/Problem_Canvas.md) — Complete PixelMart Problem Canvas (Users, Inputs, Outputs, Pain Points, Proposed Success Measures vs. Unmeasured Status, Risks).
+2. [docs/Complaint_Taxonomy.md](docs/Complaint_Taxonomy.md) — 4-category taxonomy with 8 delivery subcategories, boundary examples, multi-label rules, and `Other / Unclear` triage rule.
+3. [docs/Workflow_Design.md](docs/Workflow_Design.md) — Detailed 4-stage workflow specification with Purpose, Input, Processing, Output, Validation Checks, Possible Errors, and Human-Review Requirements.
+4. [docs/Long_Review_Processing.md](docs/Long_Review_Processing.md) — 10-point prompt-chain architecture for long reviews (up to 300 words), I/O contracts, deduplication rules, and illustrative synthetic example.
+5. [docs/Design_Decisions.md](docs/Design_Decisions.md) — Justifications for all key architectural choices and clear separation between Phase 1 design and future implementation.
+6. [diagrams/PixelMart_Workflow.mmd](diagrams/PixelMart_Workflow.mmd) — Mermaid flowchart covering all 4 stages, validation gates, failure loops, and human approval checkpoints.
+7. [Design_Review.md](Design_Review.md) — This Phase 1 completion and self-audit report.
 
 *(Existing unrelated file `Ai cs.pdf` in the workspace root was left untouched.)*
 

@@ -1,113 +1,118 @@
-# Four-Stage Workflow Design — PixelMart
+# Workflow Design — PixelMart Customer Review Insight and Reply Assistant
 
-**Case Study:** No. 64 — PixelMart (E-commerce) – Customer Review Insight and Reply Assistant (Variant D)  
-**Phase:** Phase 1 — Project Design and Workflow Architecture  
-**Diagram Reference:** [PixelMart_Workflow.mmd](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/diagrams/PixelMart_Workflow.mmd)
+## 1. Workflow Overview
 
----
+The PixelMart AI Assistant processes unstructured e-commerce customer reviews through a **four-stage, human-in-the-loop (HITL) pipeline** designed for auditability, long-review fidelity, and zero automatic reply publication:
 
-## 1. End-to-End Workflow Overview
+`Raw Reviews (CSV)` -> **Stage 1: Cleaning & PII Masking** -> **Stage 2: Long-Review Chunking & Classification** -> **Stage 3: Structured Extraction & Verified Reporting** -> **Stage 4: Reply Drafting & Mandatory Human Approval** -> `Approved Drafts (Never Auto-Published)`.
 
-The PixelMart workflow is structured as a **four-stage prompt-and-verification pipeline** with explicit validation gates and human-in-the-loop checkpoints between stages. Failed or uncertain outputs are never allowed to pass silently as verified results; instead, they are routed to human review.
-
-| Stage | Name | Core Responsibility | Gate Before Next Stage |
-| :--- | :--- | :--- | :--- |
-| **Stage 1** | Cleaned and Anonymised Reviews | Mask PII (names, phone numbers, order IDs) while preserving `review_id` and complaint context | **Cleaning Validation Gate:** Verify zero unmasked PII and intact `review_id` |
-| **Stage 2** | Classify and Extract | Multi-label 4-category classification, subcategory tagging, evidence extraction, and long-review chunking/merging | **Extraction Validation Gate:** Schema check, evidence grounding, and merge integrity |
-| **Stage 3** | Verify Counts | Independent spreadsheet recounting (`COUNTIF`/`COUNTIFS`) vs. AI summary counts | **Count Reconciliation Gate:** Mismatches or `Other / Unclear` items routed to human review |
-| **Stage 4** | Ranked Complaint Table and Draft Replies | Rank verified complaints (highlighting sale-week delivery trends) and draft customer replies | **Human Approval Gate:** Mandatory agent approval before any reply is published |
-
-### Workflow Diagram Legend
-The visual flowchart in [PixelMart_Workflow.mmd](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/diagrams/PixelMart_Workflow.mmd) uses standard flowchart notation:
-- **Start / End Symbols:** Stadium/rounded-pill nodes (`([...])`) marking workflow entry and exit.
-- **Process Symbols:** Rectangular nodes (`[...]`) for automated or structured prompt steps.
-- **Decision / Validation Gate Symbols:** Diamond nodes (`{...}`) checking whether outputs pass quality/consistency rules.
-- **Human-Review Symbols:** Subroutine/double-bordered nodes (`[[...]]`) indicating mandatory human inspection or approval.
-- **Directional Arrows:** Solid arrows (`-->`) showing normal forward flow and conditional failure/re-route paths.
+Every stage is governed by strict JSON interface contracts ([`Interface_Contracts.md`](../prompts/Interface_Contracts.md)), automated validation gates, and explicit human-review escalation paths.
 
 ---
 
-## 2. Stage-by-Stage Specification
+## 2. Visual Workflow Diagrams
 
-### Stage 1: Cleaned and Anonymised Reviews
+- **Editable Draw.io Diagram:** [`diagrams/PixelMart_Workflow.drawio`](../diagrams/PixelMart_Workflow.drawio) (diagrams.net / VS Code Draw.io XML)
+- **High-Resolution PNG Render:** [`diagrams/PixelMart_Workflow.png`](../diagrams/PixelMart_Workflow.png)
+- **Vector SVG Render:** [`diagrams/PixelMart_Workflow.svg`](../diagrams/PixelMart_Workflow.svg)
+- **Mermaid Source:** [`diagrams/PixelMart_Workflow.mmd`](../diagrams/PixelMart_Workflow.mmd)
 
-- **Purpose:** Protect customer privacy before sending review text to external general-purpose AI chat tools (ChatGPT / Gemini), while preserving all complaint details and metadata needed for downstream analysis.
-- **Input:** Raw synthetic customer review records containing `review_id`, `review_date` / `week_type` (`sale_week` or `regular_week`), and `raw_review_text` (up to 300 words).
+![PixelMart AI Customer Review Insight and Reply Workflow](../diagrams/PixelMart_Workflow.png)
+
+---
+
+## 3. Stage 1 — Review Cleaning & PII Masking
+
+- **What happens:** Raw review text is normalized, language-tagged, noise-checked, and scrubbed of personally identifiable information (PII) before any downstream analytics or reply drafting.
+- **Input:** Raw customer reviews (`review_id`, `review_text`, `rating`, `product_category`, `is_sale_week`, etc.) from `data/synthetic_reviews.csv`.
+- **Processing:** Executes `prompts/01_cleaning.txt` (`Prompt 01`) to normalize whitespace/emojis, detect language (`English`, `Hinglish`, `Telugu`, `Mixed`), and mask emails (`[REDACTED_EMAIL]`), phone numbers (`[REDACTED_PHONE]`), and order IDs (`[REDACTED_ORDER_ID]`).
+- **Output:** `outputs/cleaned_reviews.csv` and structured JSON records with `pii_masked`, `language_detected`, `noise_flags`, and `requires_human_review`.
+- **Validation Gate (Gate 1):** Verifies valid JSON schema, non-empty `cleaned_text`, and zero residual email/phone/order-ID regex patterns.
+- **Human Review Trigger:** If Gate 1 fails (malformed JSON, residual PII, or unparseable noise), the record is routed to **Human Review: Fix or Quarantine** before advancing.
+- **Why this stage is necessary:** Prevents PII leakage into downstream LLM prompts, Excel reports, or draft replies, and isolates malformed/adversarial inputs early.
+
+---
+
+## 4. Stage 2 — Long-Review Chunking & Complaint Classification
+
+- **What happens:** Cleaned reviews are routed by word count so long multi-issue reviews are split into sentence-safe chunks, classified against the fixed taxonomy, and merged without duplicate counting.
+- **Input:** Validated cleaned reviews from Stage 1 + [`Complaint_Taxonomy.md`](Complaint_Taxonomy.md) (4 categories, 21 subcategories).
 - **Processing:**
-  1. Scan `raw_review_text` for simulated Personally Identifiable Information (PII): customer/delivery-agent names, 10-digit phone numbers, email addresses, and PixelMart order IDs (e.g., `PM-ORD-12345`).
-  2. Replace detected PII with standardized placeholders: `[CUSTOMER_NAME]`, `[PHONE]`, `[ORDER_ID]`, `[EMAIL]`.
-  3. Normalize whitespace and encoding without altering sentiment, dates, product names, or complaint descriptions.
-  4. Preserve the original `review_id` and `week_type` unchanged.
-- **Output:** Cleaned dataset (`cleaned_reviews`) containing `review_id`, `week_type`, `word_count`, and `anonymised_text`.
-- **Validation Check (Gate 1):**
-  - Confirm `review_id` is non-null and unique.
-  - Run regex/pattern check (and spot-check) to confirm no unmasked phone numbers, order IDs, or names remain.
-  - Confirm `anonymised_text` is non-empty and retains complaint meaning.
-- **Possible Errors:**
-  - Over-masking (accidentally masking a product model number or delivery delay duration such as *"5 days"* as a phone/order ID).
-  - Under-masking (missing an unusual name format or spaced phone number like `98765 43210`).
-- **Human-Review Requirement:** Any record failing Gate 1 (suspected unmasked PII or corrupted text) is paused and routed to a human reviewer for manual redaction before entering Stage 2.
+  - **If `word_count <= 120`:** Direct single-pass classification via `prompts/02_classification.txt` (`Prompt 02`).
+  - **If `word_count > 120`:** Split into sentence-safe chunks (`50–110` words, `1`-sentence overlap) per [`Long_Review_Processing.md`](Long_Review_Processing.md), classify each chunk with `Prompt 02`, then merge and deduplicate by `(review_id, category, subcategory)`.
+- **Output:** Deduplicated multi-label complaint classifications per `review_id` with evidence snippets, confidence/severity, and `requires_human_review` flags.
+- **Validation Gate (Gate 2):** Verifies every `(category, subcategory)` belongs strictly to the 21-subcategory taxonomy, `NO_COMPLAINT` is mutually exclusive with complaint labels, and zero chunks are dropped (`chunk_count` reconciliation).
+- **Human Review Trigger:** Taxonomy mismatches, low-confidence/contradictory claims (e.g., product/defect mismatch in `PM-REV-0010`), or missing chunks escalate to **Human Review: Re-classify / Verify**.
+- **Why this stage is necessary:** Solves the core Variant D challenge—preventing truncation or missed secondary complaints in 120–300 word reviews while preserving exact taxonomy governance.
 
 ---
 
-### Stage 2: Classify and Extract
+## 5. Stage 3 — Structured Extraction & Verified Reporting
 
-- **Purpose:** Accurately assign one or more of the 4 complaint categories, identify delivery subcategories, extract supporting evidence quotes, and record contextual details—handling both short reviews and long reviews (up to 300 words).
-- **Input:** Validated `cleaned_reviews` from Stage 1 (`review_id`, `week_type`, `word_count`, `anonymised_text`).
-- **Processing:**
-  1. **Length Routing Decision:**
-     - If `word_count <= 120` words: process directly via the single-review Classification & Extraction prompt.
-     - If `word_count > 120` words (up to 300 words): route to the **Long-Review Prompt Chain** (split into sentence-safe overlapping chunks with `chunk_id`, classify each chunk, merge and deduplicate per [Long_Review_Processing.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/docs/Long_Review_Processing.md)).
-  2. **Multi-Label Classification:** Assign 1 to 4 categories from [Complaint_Taxonomy.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/docs/Complaint_Taxonomy.md). For `Delivery & Logistics`, also assign the specific subcategory (e.g., `Late Delivery`, `Missing Package`).
-  3. **Evidence & Detail Extraction:** Extract verbatim supporting quotes, severity/tone, and sale-week context.
-  4. **Insufficient Evidence Rule:** If no complaint evidence exists, mark as `NO_COMPLAINT` (praise) or flag `OTHER_OR_UNCLEAR` (never force into the 4 categories).
-- **Output:** Structured classification table (`classified_reviews`) with `review_id`, `week_type`, `categories[]`, `delivery_subcategories[]`, `evidence_quotes[]`, `other_unclear_flag`, and `processing_mode` (`direct` or `chunked_merged`).
-- **Validation Check (Gate 2):**
-  - Confirm all assigned category names strictly match the 4 approved categories (or `OTHER_OR_UNCLEAR` flag).
-  - Confirm every assigned category has a non-empty `evidence_quote` present in `anonymised_text`.
-  - For chunked reviews, confirm all chunks share the same `review_id` and duplicate `(review_id, category, subcategory)` pairs were removed.
-- **Possible Errors:**
-  - Hallucinated category names or ungrounded evidence quotes.
-  - Duplicate counting of the same complaint across overlapping chunks.
-  - Misclassifying transit damage (`Delivery & Logistics`) as manufacturing defect (`Product Quality & Accuracy`).
-- **Human-Review Requirement:** Records with missing evidence quotes, schema violations, or `OTHER_OR_UNCLEAR` flags are routed to a human QA reviewer before Stage 3 counting.
+- **What happens:** Classified reviews are enriched with structured root-cause/severity extraction, exported to a multi-sheet Excel workbook, analyzed for sale-week delivery spikes, and independently cross-checked in Python.
+- **Input:** Deduplicated Stage 2 classifications and cleaned review metadata (`is_sale_week`, `rating`, `product_category`).
+- **Processing:** Executes `prompts/03_extraction.txt` (`Prompt 03`), builds `outputs/PixelMart_Analysis.xlsx` (16 sheets, 192 Excel formulas), computes sale-week vs. normal-week delivery deltas (`outputs/Sale_Week_Delivery_Analysis.csv`), and runs an independent Python recount (`outputs/verified_counts.csv`).
+- **Output:** `outputs/extracted_complaints.csv`, `outputs/verified_counts.csv`, `outputs/Sale_Week_Delivery_Analysis.csv`, and `outputs/PixelMart_Analysis.xlsx`.
+- **Validation Gate (Gate 3):** Verifies 100% numeric reconciliation between Excel formula totals and Python independent counts (`21/21 MATCH`, `0` formula errors).
+- **Human Review Trigger:** Any count mismatch, formula error, or `OTHER_OR_UNCLEAR` spike routes to **Human Review: Reconcile Discrepancy**.
+- **Why this stage is necessary:** LLM summaries and spreadsheets can silently drift; independent Python recounting guarantees every reported figure is mathematically verifiable.
 
 ---
 
-### Stage 3: Verify Counts
+## 6. Stage 4 — Reply Drafting & Mandatory Human Approval
 
-- **Purpose:** Eliminate LLM arithmetic and aggregation errors by independently recounting all complaint categories and subcategories using deterministic spreadsheet formulas.
-- **Input:** Validated `classified_reviews` table from Stage 2, plus any AI-generated summary count table produced during Stage 2/chat sessions.
-- **Processing:**
-  1. Export structured Stage 2 outputs into a tabular spreadsheet format (one row per `review_id`, with binary/boolean indicator columns for each of the 4 main categories and 8 delivery subcategories, plus `week_type`).
-  2. Compute independent totals using spreadsheet formulas (`COUNTIF` for main categories, `COUNTIFS` for `week_type = "sale_week"` vs. `"regular_week"` delivery subcategories).
-  3. Compare the AI-reported category/subcategory counts against the spreadsheet-calculated counts.
-- **Output:** `verified_count_report` containing formula-verified totals, discrepancy flags (`MATCH` vs. `MISMATCH`), and a list of any questionable rows.
-- **Validation Check (Gate 3):**
-  - Automated formula check: `AI_Count == Spreadsheet_COUNTIF_Count` for every category and subcategory.
-  - Row-level sanity check: confirm no `review_id` is counted twice in the same main category.
-- **Possible Errors:**
-  - AI summary miscounts rows (e.g., reporting 42 Delivery complaints when 45 rows are tagged).
-  - Formatting inconsistencies (e.g., `"Delivery & Logistics"` vs. `"Delivery and Logistics"`) causing `COUNTIF` to miss a row.
-- **Human-Review Requirement:** Any `MISMATCH` between AI counts and spreadsheet counts, or any malformed label, **must** be inspected and corrected by a human reviewer before Stage 4 proceeds.
+- **What happens:** Prioritized complaint themes and individual complaint records receive empathetic, policy-safe reply drafts that are strictly blocked from automatic publication until a human approves them.
+- **Input:** Verified complaint extractions, severity/impact rankings, and policy guardrails (`prompts/06_reply.txt`).
+- **Processing:** Ranks top complaint drivers, generates draft replies (`Prompt 06`) citing only grounded facts from the review (no invented refund amounts, dates, or order IDs), and enforces `requires_human_approval=True` and `auto_publish_allowed=False`.
+- **Output:** `outputs/reply_drafts.csv` containing draft replies, grounding checks, and approval status fields.
+- **Validation Gate (Gate 4):** Automated policy/grounding check verifies no unmasked PII, no unauthorized promises/refund commitments, and no fabricated identifiers.
+- **Human Review Trigger:** Gate 4 failures route to **Human Review: Edit or Reject Draft**; **100% of passing drafts** still enter the mandatory **Human Approval Gate: Review & Approve Reply** before being marked ready.
+- **Why this stage is necessary:** Customer-facing replies carry reputational, financial, and legal risk; mandatory human approval prevents hallucinated commitments or inappropriate wording (such as `ISS-GEM-001` observed in live Gemini testing).
 
 ---
 
-### Stage 4: Ranked Complaint Table and Draft Replies
+## 7. Long-Review Splitting & Merging Logic
 
-- **Purpose:** Deliver actionable business insights—specifically answering *"Which delivery complaints rise during sale weeks?"*—and generate safe, consistent customer reply drafts ready for human sign-off.
-- **Input:** `verified_count_report` and validated `classified_reviews` from Stage 3.
-- **Processing:**
-  1. **Complaint Ranking:** Sort the 4 main categories by verified frequency and percentage. Produce a focused sub-ranking of the 8 `Delivery & Logistics` subcategories comparing `sale_week` vs. `regular_week` rates.
-  2. **Reply Drafting:** For each complaint review, run a Reply Drafting prompt using the anonymised complaint details, categories, and PixelMart tone guidelines (empathetic, concise, non-committal on unauthorized refunds/compensation).
-  3. **Queue for Approval:** Place all drafted replies in a `PENDING_APPROVAL` status.
-- **Output:**
-  - **Verified Ranked Complaint Table** (overall + sale-week delivery breakdown).
-  - **Customer Reply Drafts** (linked to `review_id`, marked `PENDING_APPROVAL` until signed off).
-- **Validation Check (Gate 4):**
-  - Verify that rankings strictly match Stage 3 verified counts.
-  - Check reply drafts for policy safety (no invented refund timelines, no unverified promises, placeholders intact for agent personalization).
-- **Possible Errors:**
-  - Over-promising compensation or citing wrong order details in a reply draft.
-  - Misinterpreting small-sample noise as a major trend without noting sample size.
-- **Human-Review Requirement:** **Mandatory.** No drafted customer reply may be published or sent to a customer without explicit human agent review, personalization (re-inserting real order/customer context internally), and final approval.
+1. **Threshold:** Reviews exceeding **120 words** trigger sentence-safe splitting (`src/chunker.py`).
+2. **Window & Overlap:** Sentences are grouped into **50–110 word** chunks with a **1-sentence overlap** between consecutive chunks so complaints spanning sentence boundaries retain context.
+3. **Traceability:** Each chunk carries `(review_id, chunk_id, total_chunks)` metadata.
+4. **Deduplication:** After per-chunk classification, overlapping detections are merged and deduplicated on `(review_id, category, subcategory)` so repeated overlap mentions are never double-counted.
+
+---
+
+## 8. Quality Gates & Validation Rules
+
+| Gate | Stage | Automated Checks | Failure Action |
+| --- | --- | --- | --- |
+| **Gate 1** | Stage 1 | JSON schema valid, `cleaned_text` non-empty, zero residual PII patterns | Quarantine / Human fix & re-run |
+| **Gate 2** | Stage 2 | Strict 4-category / 21-subcategory allowlist, `NO_COMPLAINT` exclusivity, zero dropped chunks | Escalate to Human Re-classification |
+| **Gate 3** | Stage 3 | Python independent recount == Excel formula outputs (`0` errors, `100%` match) | Halt export & reconcile discrepancy |
+| **Gate 4** | Stage 4 | Grounding check, zero PII, zero unauthorized refund/SLA promises, `requires_human_approval=True` | Edit/Reject draft; mandatory Human Approval |
+
+---
+
+## 9. Human-in-the-Loop Controls
+
+- **Hard Architectural Guardrail:** No code path, prompt, or export script can publish replies automatically (`NO-GO: Automatic publication of AI-generated replies`).
+- **Flag Propagation:** Any `requires_human_review=True` flag raised in Stage 1 or Stage 2 (e.g., product/defect mismatch on `PM-REV-0010`) propagates through Stage 3 and Stage 4.
+- **Auditability:** Every output row retains `review_id`, `chunk_id` (if applicable), `evidence_quote`, and `requires_human_approval=True`.
+
+---
+
+## 10. Output Artifacts & Reporting
+
+- `outputs/cleaned_reviews.csv` — Cleaned, PII-masked review corpus (120 rows)
+- `outputs/extracted_complaints.csv` — Structured complaint extractions
+- `outputs/verified_counts.csv` — Independent Python category/subcategory verification
+- `outputs/Sale_Week_Delivery_Analysis.csv` — Sale-week vs. normal-week delivery complaint comparison
+- `outputs/PixelMart_Analysis.xlsx` — 16-sheet formatted Excel workbook (192 formulas, 0 errors)
+- `outputs/reply_drafts.csv` — 90 human-gated reply drafts (`requires_human_approval=True`)
+
+---
+
+## 11. Design Justification
+
+1. **Why 4 stages instead of 1 monolithic prompt?** Separating cleaning/PII masking, chunked classification, Python-verified counting, and human-gated reply drafting prevents error propagation and keeps each stage independently testable (`tests/`).
+2. **Why sentence-safe overlapping chunking at >120 words?** Directly satisfies Variant D's requirement to split long reviews (up to 300 words) without losing meaning across chunk boundaries, while deduplication prevents inflated counts.
+3. **Why deterministic Python cross-checking?** LLMs are probabilistic and spreadsheets are fragile; pairing AI extraction with deterministic Python recounting guarantees 100% count accuracy.
+4. **Why mandatory human approval on all replies?** Enforces Responsible AI governance (`Conditional GO` for synthetic academic demo only; `NO-GO` for real customer data and `NO-GO` for auto-publishing).

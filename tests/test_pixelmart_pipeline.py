@@ -143,13 +143,18 @@ class TestPixelMartPipeline(unittest.TestCase):
             if orig_g is not None:
                 os.environ["GEMINI_API_KEY"] = orig_g
 
+        with (BASE_DIR / "reports" / "Tool_Comparison_Scores.csv").open("r", encoding="utf-8") as f:
+            live_scores = list(csv.DictReader(f))
+        self.assertEqual(len(live_scores), 36)
+        self.assertEqual(sum(1 for s in live_scores if s["chatgpt_status"] != "NOT_RUN"), 5)
+        self.assertEqual(sum(1 for s in live_scores if s["chatgpt_status"] == "NOT_RUN"), 31)
+        self.assertEqual(sum(1 for s in live_scores if s["gemini_status"] != "NOT_RUN"), 5)
+        self.assertEqual(sum(1 for s in live_scores if s["gemini_status"] == "NOT_RUN"), 31)
+
         with (BASE_DIR / "reports" / "Validation_Scores.csv").open("r", encoding="utf-8") as f:
-            scores = list(csv.DictReader(f))
-        self.assertEqual(len(scores), 36)
-        self.assertEqual(sum(1 for s in scores if s["chatgpt_status"] != "NOT_RUN"), 5)
-        self.assertEqual(sum(1 for s in scores if s["chatgpt_status"] == "NOT_RUN"), 31)
-        self.assertEqual(sum(1 for s in scores if s["gemini_status"] != "NOT_RUN"), 5)
-        self.assertEqual(sum(1 for s in scores if s["gemini_status"] == "NOT_RUN"), 31)
+            mock_scores = list(csv.DictReader(f))
+        self.assertEqual(len(mock_scores), 36)
+        self.assertEqual(sum(1 for s in mock_scores if s["mock_demo_status"] == "EXECUTED_MOCK_DEMO"), 36)
 
 
 if __name__ == "__main__":

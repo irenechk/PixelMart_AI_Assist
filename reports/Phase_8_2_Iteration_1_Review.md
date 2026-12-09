@@ -1,7 +1,7 @@
 # Phase 8.2 Iteration 1 Review (`v1.1` — Single-Request Three-Stage Chain)
 
-**Prompt:** [prompts/versions/07_single_request_chain_v1.1.txt](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/prompts/versions/07_single_request_chain_v1.1.txt)  
-**Log:** [evidence/productivity/phase8_2_iteration1_log.csv](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/evidence/productivity/phase8_2_iteration1_log.csv)
+**Prompt:** [prompts/versions/07_single_request_chain_v1.1.txt](../prompts/versions/07_single_request_chain_v1.1.txt)  
+**Log:** [evidence/productivity/phase8_2_iteration1_log.csv](../evidence/productivity/phase8_2_iteration1_log.csv)
 
 ## 1. Live Gemini Execution Results (`5` Reviews, `v1.1`, `2026-12-06`)
 

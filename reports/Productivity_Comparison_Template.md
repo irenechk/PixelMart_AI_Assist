@@ -1,8 +1,8 @@
 # Productivity Comparison Report — Phase 8.1 (Partial: 5/10 Gemini Reviews Measured)
 
 **Case Study:** No. 64 — PixelMart (E-commerce) – Customer Review Insight and Reply Assistant (Variant D)  
-**Manual Baseline:** 10 reviews ([manual_baseline_log.csv](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/evidence/productivity/manual_baseline_log.csv))  
-**Gemini Batch 2:** 5 of 10 reviews ([ai_assisted_measurement_log.csv](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/evidence/productivity/ai_assisted_measurement_log.csv))  
+**Manual Baseline:** 10 reviews ([manual_baseline_log.csv](../evidence/productivity/manual_baseline_log.csv))  
+**Gemini Batch 2:** 5 of 10 reviews ([ai_assisted_measurement_log.csv](../evidence/productivity/ai_assisted_measurement_log.csv))  
 **Date Recorded:** `2026-12-05` | **Model Label:** `Auto (Gemini-selected model; exact underlying model not displayed)` | **Prompt Version:** `v1.0`
 
 > [!IMPORTANT]

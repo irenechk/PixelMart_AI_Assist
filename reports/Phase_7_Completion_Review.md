@@ -7,9 +7,9 @@
 ---
 
 ## 1. Files Created or Modified
-- **Created:** [reports/Responsible_AI_Review.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/reports/Responsible_AI_Review.md)
-- **Created:** [reports/Phase_7_Completion_Review.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/reports/Phase_7_Completion_Review.md)
-- **Modified:** [README.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/README.md) (added Phase 7 status entry and report links)
+- **Created:** [reports/Responsible_AI_Review.md](Responsible_AI_Review.md)
+- **Created:** [reports/Phase_7_Completion_Review.md](Phase_7_Completion_Review.md)
+- **Modified:** [README.md](../README.md) (added Phase 7 status entry and report links)
 
 *(No core Python pipeline files, prompts, taxonomy, datasets, or Phase 6 evidence files were modified.)*
 

@@ -7,7 +7,7 @@
 ## 1. Reproducible 5–7 Minute Live Demonstration
 
 ### Step 1 (1 min) — Show Architecture & Taxonomy
-- Open [diagrams/PixelMart_Workflow.mmd](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/diagrams/PixelMart_Workflow.mmd) and [docs/Complaint_Taxonomy.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/docs/Complaint_Taxonomy.md).
+- Open [diagrams/PixelMart_Workflow.mmd](../diagrams/PixelMart_Workflow.mmd) and [docs/Complaint_Taxonomy.md](../docs/Complaint_Taxonomy.md).
 - Point out the **4 stages**, **4 validation gates**, **human-review loops**, and **4 main categories + 21 subcategories** (with `NO_COMPLAINT` and `OTHER_OR_UNCLEAR` kept separate).
 
 ### Step 2 (2 min) — Run Fallback Local Mock Pipeline & Tests
@@ -25,13 +25,13 @@ python3 -m unittest discover -s tests -v
 - `unittest`: **25/25 tests PASSED** (`OK`).
 
 ### Step 3 (2 min) — Show Recalculated Excel Workbook & Sale-Week Insight
-- Open [outputs/PixelMart_Analysis.xlsx](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/outputs/PixelMart_Analysis.xlsx) (`16` sheets, `192/192` cached formula values):
+- Open [outputs/PixelMart_Analysis.xlsx](../outputs/PixelMart_Analysis.xlsx) (`16` sheets, `192/192` cached formula values):
   - `AI_Counts` vs. `Verified_Counts` (`COUNTIFS` formulas, `ai_vs_formula_diff = 0`).
   - `Sale_Week_Analysis`: Show `Damaged Delivery` (**+12.03 pp**) and `Tracking Not Updated` (**+11.97 pp**) on the synthetic 120-review dataset (`59` sale / `61` normal).
   - `Reply_Drafts`: Show `requires_human_approval = True` on all `90` rows.
 
 ### Step 4 (1–2 min) — Show Prompt Evolution (`v1.0` → `v1.1` → `v1.2`)
-- Compare [prompts/01_cleaning.txt](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/prompts/01_cleaning.txt) (`v1.0`) with [07_single_request_chain_v1.1.txt](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/prompts/versions/07_single_request_chain_v1.1.txt) (`v1.1`) and [08_multi_review_batch_v1.2.txt](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/prompts/versions/08_multi_review_batch_v1.2.txt) (`v1.2`), citing the measured live Gemini reduction: `1,200s → 480s → 240s`.
+- Compare [prompts/01_cleaning.txt](../prompts/01_cleaning.txt) (`v1.0`) with [07_single_request_chain_v1.1.txt](../prompts/versions/07_single_request_chain_v1.1.txt) (`v1.1`) and [08_multi_review_batch_v1.2.txt](../prompts/versions/08_multi_review_batch_v1.2.txt) (`v1.2`), citing the measured live Gemini reduction: `1,200s → 480s → 240s`.
 
 ---
 

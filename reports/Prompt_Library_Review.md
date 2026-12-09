@@ -10,32 +10,32 @@
 
 | File | Purpose |
 | :--- | :--- |
-| [prompts/01_cleaning.txt](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/prompts/01_cleaning.txt) | Stage 1 prompt to mask PII (`[NAME]`, `[PHONE]`, `[EMAIL]`, `[ORDER_ID]`) while preserving `review_id` and complaint details. |
-| [prompts/02_classification.txt](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/prompts/02_classification.txt) | Stage 2 multi-label classification prompt using the 4 Phase 1 categories, 21 subcategories, `NO_COMPLAINT`, and `OTHER_OR_UNCLEAR`. |
-| [prompts/03_extraction.txt](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/prompts/03_extraction.txt) | Stage 2 structured extraction prompt capturing complaint description, concern, explicit outcome, sentiment, delivery flag, and sale-week flag. |
-| [prompts/04_counting.txt](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/prompts/04_counting.txt) | Stage 3 AI counting prompt distinguishing complaint records from unique `review_id` counts and splitting sale-week vs. normal-week totals. |
-| [prompts/05_ranking.txt](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/prompts/05_ranking.txt) | Stage 4 ranking prompt computing period-normalized complaint rates and percentage changes (with zero-division guard). |
-| [prompts/06_reply.txt](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/prompts/06_reply.txt) | Stage 4 customer reply drafting prompt grounded in verified complaints with mandatory `requires_human_approval: true`. |
-| [prompts/long_review_chain.txt](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/prompts/long_review_chain.txt) | 11-point specification for sentence-aware chunking, overlap, `chunk_id` tracking, merging, deduplication, and review-level counting. |
-| [prompts/versions/README.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/prompts/versions/README.md) | Initial `v1.0` version history for all six operational prompts. |
-| [prompts/Prompt_Examples.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/prompts/Prompt_Examples.md) | Illustrative input/output JSON examples for all six prompts (labeled as expected outputs, not live LLM runs). |
-| [prompts/Interface_Contracts.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/prompts/Interface_Contracts.md) | Input/output contracts, mandatory/nullable fields, JSON error handling, `review_id` preservation, and human-review flag propagation. |
-| [reports/Prompt_Library_Review.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/reports/Prompt_Library_Review.md) | This Phase 3 audit and completion report. |
+| [prompts/01_cleaning.txt](../prompts/01_cleaning.txt) | Stage 1 prompt to mask PII (`[NAME]`, `[PHONE]`, `[EMAIL]`, `[ORDER_ID]`) while preserving `review_id` and complaint details. |
+| [prompts/02_classification.txt](../prompts/02_classification.txt) | Stage 2 multi-label classification prompt using the 4 Phase 1 categories, 21 subcategories, `NO_COMPLAINT`, and `OTHER_OR_UNCLEAR`. |
+| [prompts/03_extraction.txt](../prompts/03_extraction.txt) | Stage 2 structured extraction prompt capturing complaint description, concern, explicit outcome, sentiment, delivery flag, and sale-week flag. |
+| [prompts/04_counting.txt](../prompts/04_counting.txt) | Stage 3 AI counting prompt distinguishing complaint records from unique `review_id` counts and splitting sale-week vs. normal-week totals. |
+| [prompts/05_ranking.txt](../prompts/05_ranking.txt) | Stage 4 ranking prompt computing period-normalized complaint rates and percentage changes (with zero-division guard). |
+| [prompts/06_reply.txt](../prompts/06_reply.txt) | Stage 4 customer reply drafting prompt grounded in verified complaints with mandatory `requires_human_approval: true`. |
+| [prompts/long_review_chain.txt](../prompts/long_review_chain.txt) | 11-point specification for sentence-aware chunking, overlap, `chunk_id` tracking, merging, deduplication, and review-level counting. |
+| [prompts/versions/README.md](../prompts/versions/README.md) | Initial `v1.0` version history for all six operational prompts. |
+| [prompts/Prompt_Examples.md](../prompts/Prompt_Examples.md) | Illustrative input/output JSON examples for all six prompts (labeled as expected outputs, not live LLM runs). |
+| [prompts/Interface_Contracts.md](../prompts/Interface_Contracts.md) | Input/output contracts, mandatory/nullable fields, JSON error handling, `review_id` preservation, and human-review flag propagation. |
+| [reports/Prompt_Library_Review.md](Prompt_Library_Review.md) | This Phase 3 audit and completion report. |
 
 ---
 
 ## 2. Six-Block, JSON, and Taxonomy Compliance
 
 - **Six Building Blocks:** Automated Python inspection confirmed all 6 operational prompts (`01_cleaning.txt`–`06_reply.txt`) contain `## ROLE`, `## CONTEXT`, `## TASK`, `## CONSTRAINTS` (with explicit `NEGATIVE CONSTRAINT`), `## EXAMPLES`, and `## OUTPUT FORMAT`.
-- **JSON Output Compliance:** Every operational prompt defines a strict JSON schema, and all 6 JSON blocks in [Prompt_Examples.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/prompts/Prompt_Examples.md) parsed cleanly with `json.loads()`.
-- **Taxonomy Consistency:** [02_classification.txt](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/prompts/02_classification.txt) uses the exact 4 categories and 21 subcategories from [Complaint_Taxonomy.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/docs/Complaint_Taxonomy.md), plus `NO_COMPLAINT` and `OTHER_OR_UNCLEAR`.
+- **JSON Output Compliance:** Every operational prompt defines a strict JSON schema, and all 6 JSON blocks in [Prompt_Examples.md](../prompts/Prompt_Examples.md) parsed cleanly with `json.loads()`.
+- **Taxonomy Consistency:** [02_classification.txt](../prompts/02_classification.txt) uses the exact 4 categories and 21 subcategories from [Complaint_Taxonomy.md](../docs/Complaint_Taxonomy.md), plus `NO_COMPLAINT` and `OTHER_OR_UNCLEAR`.
 
 ---
 
 ## 3. Long-Review Chain & Interface Contract Summary
 
-- [long_review_chain.txt](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/prompts/long_review_chain.txt) defines sentence-safe chunking (`50–110` words for reviews `> 120` words), 1-sentence `[CONTEXT_OVERLAP]`, `review_id` + `chunk_id` preservation, `(review_id, category, subcategory)` deduplication, and strict separation between chunk-level extraction and review-level counting.
-- [Interface_Contracts.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/prompts/Interface_Contracts.md) links `01_cleaning -> 02_classification -> 03_extraction -> 04_counting -> 05_ranking -> 06_reply`, ensuring ranking uses spreadsheet-verified counts and reply drafting uses verified complaints.
+- [long_review_chain.txt](../prompts/long_review_chain.txt) defines sentence-safe chunking (`50–110` words for reviews `> 120` words), 1-sentence `[CONTEXT_OVERLAP]`, `review_id` + `chunk_id` preservation, `(review_id, category, subcategory)` deduplication, and strict separation between chunk-level extraction and review-level counting.
+- [Interface_Contracts.md](../prompts/Interface_Contracts.md) links `01_cleaning -> 02_classification -> 03_extraction -> 04_counting -> 05_ranking -> 06_reply`, ensuring ranking uses spreadsheet-verified counts and reply drafting uses verified complaints.
 
 ---
 

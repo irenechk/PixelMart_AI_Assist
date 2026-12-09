@@ -14,10 +14,10 @@
 - `evidence/tool-comparison/Gemini_Batch_01_Result_Template.md`
 
 ## 2. Files Created or Modified
-- **Fixed formatting:** [evidence/productivity/manual_baseline_log.csv](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/evidence/productivity/manual_baseline_log.csv) — Restored missing newline between `PM-REV-0021` and `PM-REV-0047` without altering any recorded values.
-- **Updated:** [evidence/productivity/ai_assisted_measurement_log.csv](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/evidence/productivity/ai_assisted_measurement_log.csv) — Preserved all 15 original columns and added `execution_date`, `cleaning_seconds`, `classification_seconds`, `extraction_seconds`, and `requires_human_review`. Recorded the 5 Gemini Batch 2 rows as `COMPLETED_WITH_NOTES` and kept the remaining 5 rows as `NOT_RUN`.
-- **Updated:** [reports/Productivity_Comparison_Template.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/reports/Productivity_Comparison_Template.md) — Recorded actual 10-review manual baseline, 5-review common-sample time comparison, verified quality metrics, deviations, and limitations.
-- **Created:** [reports/Phase_8_1_Gemini_Measurement_Review.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/reports/Phase_8_1_Gemini_Measurement_Review.md) — This verification review.
+- **Fixed formatting:** [evidence/productivity/manual_baseline_log.csv](../evidence/productivity/manual_baseline_log.csv) — Restored missing newline between `PM-REV-0021` and `PM-REV-0047` without altering any recorded values.
+- **Updated:** [evidence/productivity/ai_assisted_measurement_log.csv](../evidence/productivity/ai_assisted_measurement_log.csv) — Preserved all 15 original columns and added `execution_date`, `cleaning_seconds`, `classification_seconds`, `extraction_seconds`, and `requires_human_review`. Recorded the 5 Gemini Batch 2 rows as `COMPLETED_WITH_NOTES` and kept the remaining 5 rows as `NOT_RUN`.
+- **Updated:** [reports/Productivity_Comparison_Template.md](Productivity_Comparison_Template.md) — Recorded actual 10-review manual baseline, 5-review common-sample time comparison, verified quality metrics, deviations, and limitations.
+- **Created:** [reports/Phase_8_1_Gemini_Measurement_Review.md](Phase_8_1_Gemini_Measurement_Review.md) — This verification review.
 
 ## 3. Gemini Timing Summary (`5` Reviews, `Auto`, `v1.0`, `2026-12-05`)
 - `PM-REV-0002`: `120 + 60 + 180 = 360 sec` | `PM-REV-0003`: `60 + 60 + 60 = 180 sec` | `PM-REV-0007`: `120 + 60 + 60 = 240 sec` | `PM-REV-0009`: `60 + 60 + 120 = 240 sec` | `PM-REV-0010`: `60 + 60 + 60 = 180 sec`.

@@ -122,4 +122,4 @@ The case study specifies **exactly four main complaint categories** without pres
 4. **Handling Duplicate Mentions Within One Review:**
    - If a customer repeats the **same complaint** multiple times within one review (for example, complaining about a 5-day late delivery in paragraph 1 and again in paragraph 3), it counts as **only 1 instance** of `Delivery & Logistics (Late Delivery)` for that `review_id`.
    - If a review mentions **two distinct delivery issues** (e.g., `Late Delivery` AND `Damaged Delivery`), it counts as **1 review** under `Delivery & Logistics` at the main-category level, while both distinct subcategories are preserved for subcategory-level analysis.
-   - In long reviews split into chunks, deduplication is enforced by `(review_id, main_category, subcategory)` during the Stage 2 merge step (detailed in [Long_Review_Processing.md](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/docs/Long_Review_Processing.md)).
+   - In long reviews split into chunks, deduplication is enforced by `(review_id, main_category, subcategory)` during the Stage 2 merge step (detailed in [Long_Review_Processing.md](Long_Review_Processing.md)).

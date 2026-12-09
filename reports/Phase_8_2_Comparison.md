@@ -1,7 +1,7 @@
 # Phase 8.2 Comparison Report (`v1.0` vs. `v1.1` vs. `v1.2`)
 
 **Sample:** 5 common reviews (`PM-REV-0002`, `0003`, `0007`, `0009`, `0010`) | **Reference:** `data/ground_truth.csv`  
-**Comparison Table:** [evidence/productivity/phase8_2_comparison.csv](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/evidence/productivity/phase8_2_comparison.csv)
+**Comparison Table:** [evidence/productivity/phase8_2_comparison.csv](../evidence/productivity/phase8_2_comparison.csv)
 
 ---
 

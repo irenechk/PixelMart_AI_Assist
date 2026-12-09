@@ -2,7 +2,7 @@
 
 **Prompt Version:** `v1.0` (`prompts/02_classification.txt`)  
 **Fixed Test Subset:** 5 reviews (`PM-REV-0002|PM-REV-0004|PM-REV-0008|PM-REV-0011|PM-REV-0013`)  
-**Run Log:** [reports/Reliability_Test.csv](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/reports/Reliability_Test.csv) & [evidence/validation/reliability_run_log.csv](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/evidence/validation/reliability_run_log.csv)
+**Run Log:** [reports/Reliability_Test.csv](Reliability_Test.csv) & [evidence/validation/reliability_run_log.csv](../evidence/validation/reliability_run_log.csv)
 
 ---
 

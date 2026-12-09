@@ -1,6 +1,6 @@
 # Validation D — Hallucination and Error Analysis
 
-**Audit Log:** [evidence/validation/hallucination_log.csv](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/evidence/validation/hallucination_log.csv)
+**Audit Log:** [evidence/validation/hallucination_log.csv](../evidence/validation/hallucination_log.csv)
 
 ---
 

@@ -1,8 +1,8 @@
 # Validation B — Output Accuracy Analysis
 
-**Test Sample:** 36 stratified synthetic reviews ([data/tool_comparison_test.csv](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/data/tool_comparison_test.csv))  
-**Reference Ground Truth:** [data/ground_truth.csv](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/data/ground_truth.csv)  
-**Detailed Scores:** [reports/Validation_Scores.csv](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/reports/Validation_Scores.csv)
+**Test Sample:** 36 stratified synthetic reviews ([data/tool_comparison_test.csv](../data/tool_comparison_test.csv))  
+**Reference Ground Truth:** [data/ground_truth.csv](../data/ground_truth.csv)  
+**Detailed Scores:** [reports/Validation_Scores.csv](Validation_Scores.csv)
 
 ---
 
@@ -22,4 +22,4 @@
 ## 2. Key Bug Caught & Fixed During Validation B
 
 During the initial Validation B run, **7 of 10 long reviews** (`PM-REV-0002`, `0014`, `0062`, `0070`, `0073`, `0077`, `0097`) were scored `Partly correct` because intro/context chunks with no complaint keywords were tagged `OTHER_OR_UNCLEAR` by `MockLLMProvider` and retained by `merge_chunk_extractions()` alongside real complaints.  
-**Fix Applied:** Updated `merge_chunk_extractions()` in [src/process_reviews.py](file:///Users/irenek/Prompt%20eng./majorp/PixelMart-AI-Assistant/src/process_reviews.py) to drop chunk-level `OTHER_OR_UNCLEAR` / `NO_COMPLAINT` filler tags when other chunks of the same `review_id` contain valid taxonomy complaints. Re-running Validation B yielded `36/36 Correct` in `Mock Demonstration` mode.
+**Fix Applied:** Updated `merge_chunk_extractions()` in [src/process_reviews.py](../src/process_reviews.py) to drop chunk-level `OTHER_OR_UNCLEAR` / `NO_COMPLAINT` filler tags when other chunks of the same `review_id` contain valid taxonomy complaints. Re-running Validation B yielded `36/36 Correct` in `Mock Demonstration` mode.
